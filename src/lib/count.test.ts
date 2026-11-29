@@ -33,8 +33,7 @@ describe('event names', () => {
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
       expect(name.startsWith('/')).toBe(false);
-      // Letters and hyphens only, in either case: tool keys such as `savingsGoal` are camelCase.
-      expect(name).toMatch(/^[A-Za-z-]+(\/[A-Za-z-]+)+$/);
+      expect(name).toMatch(/^[a-z-]+(\/[a-z-]+)+$/);
     }
   });
 });

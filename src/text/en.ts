@@ -55,7 +55,7 @@ export const text = {
       title: 'Where your money goes each month',
       summary: 'See what comes in, what goes out, and what is left, using your own numbers.',
     },
-    savingsGoal: {
+    'savings-goal': {
       title: 'How long a savings goal could take',
       summary: 'See how many months a goal could take at different monthly amounts, using your own numbers.',
     },

@@ -50,7 +50,7 @@ const t = text.savingsGoalTool;
     </table>
   </div>
 
-  <Feedback tool="savingsGoal" />
+  <Feedback tool="savings-goal" />
 
   <h2>{t.aboutHeading}</h2>
   <p>{t.aboutIntro}</p>
@@ -182,7 +182,7 @@ const t = text.savingsGoalTool;
   });
 
   // Counts that the calculator was used, once per page view. It sends no numbers.
-  const reportUsed = createUsedReporter('savingsGoal');
+  const reportUsed = createUsedReporter('savings-goal');
 
   form.addEventListener('input', () => announceSoon(update()));
   form.addEventListener('input', reportUsed);

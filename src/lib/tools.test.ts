@@ -33,7 +33,7 @@ describe('TOOLS', () => {
     const groups = groupTools();
     expect(groups.map((g) => [g.id, g.tools.map((t) => t.key)])).toEqual([
       ['getting-started', ['credit', 'budget']],
-      ['building-habits', ['debt', 'savingsGoal']],
+      ['building-habits', ['debt', 'savings-goal']],
     ]);
   });
 });
