@@ -286,7 +286,7 @@ export const text = {
     summary: (monthly: string, goal: string, time: string, when: string) =>
       `At ${monthly} a month, you'd reach ${goal} in ${time}, around ${when}.`,
     summaryReached: (saved: string, goal: string) =>
-      `You've already reached this goal: you have ${saved} saved, and the goal is ${goal}. Well done.`,
+      `You've already reached this goal: you have ${saved} saved, and the goal is ${goal}.`,
     summaryNoDeposit: (goal: string) =>
       `Without putting money in each month, the goal of ${goal} can't be reached. Enter an amount above to see how long it could take.`,
     summaryTooLong: (monthly: string, goal: string) =>

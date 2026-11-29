@@ -140,13 +140,17 @@ const t = text.savingsGoalTool;
 
     if (goalIsBad || saved.status === 'invalid' || monthly.status === 'invalid') {
       message = t.fixFields;
-    } else if (goal.status === 'empty' || monthly.status === 'empty') {
-      // $0 typed for the monthly amount is an answer, but a blank is not one yet.
+    } else if (goal.status === 'empty') {
       message = t.emptyResults;
     } else {
+      // A blank monthly amount reads as 0 here, which is enough to tell whether the goal is already reached.
       const result = monthsToGoal(goal.value, saved.value, monthly.value);
       const start = new Date();
-      switch (result.status) {
+      // $0 typed for the monthly amount is an answer, but a blank is not one yet,
+      // unless the amount already saved meets the goal.
+      if (monthly.status === 'empty' && result.status !== 'reached') {
+        message = t.emptyResults;
+      } else switch (result.status) {
         case 'reached':
           message = t.summaryReached(money(saved.value), money(goal.value));
           break;
