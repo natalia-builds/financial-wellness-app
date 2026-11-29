@@ -23,7 +23,7 @@ A free, open-source tool that meets people wherever they are financially. It con
 
 ## Status
 
-**In progress.** Phase 1 is live with three calculators, each with a short lesson. It hasn't been shared widely yet. First come testing with screen reader users and a review of the wording by a qualified person.
+**In progress.** Phase 1 is live with four calculators, each with a short lesson. It hasn't been shared widely yet. First come testing with screen reader users and a review of the wording by a qualified person.
 
 ## Who it's for and the problem it solves
 
@@ -42,6 +42,7 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 - **How a credit score affects what you pay:** see what the same car loan costs at different credit scores, using published average rates.
 - **Where your money goes each month:** a budget that shows what comes in, what goes out, and what's left, using your own numbers. When costs are higher than income, it says so plainly and points to 2-1-1 for local help.
 - **Paying down debt or building savings:** see what happens when extra money goes toward debt, savings, or both. The tool shows the results and leaves the choice to the person.
+- **How long a savings goal could take:** enter a goal, what is already saved, and what could go in each month. The tool shows how many months it could take and about when the goal would be reached, next to the same goal at half, one and a half times, and double the monthly amount. Months are always rounded up, and the tool says plainly when a goal can't be reached.
 - **A short lesson above each tool** that explains the idea before people try it with their own numbers.
 - **A tools page** that lists the tools from the basics to planning ahead.
 - **Anonymous feedback:** a "Was this helpful?" question and an optional goal question after each tool's results.
@@ -63,11 +64,10 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 Live progress for each stage is on the [milestones page](https://github.com/natalia-builds/financial-wellness-app/milestones).
 
 1. **Launch checks:** screen reader testing, a full accessibility review, real-device testing, and a qualified review of the wording ([#16](https://github.com/natalia-builds/financial-wellness-app/issues/16)). Then share with a small group and gather feedback.
-2. **Savings goal tool** with a lesson ([#35](https://github.com/natalia-builds/financial-wellness-app/issues/35)).
-3. **Quiz and a two-part home page** that suggest tools without steering ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)).
-4. **First retirement tool** ([#20](https://github.com/natalia-builds/financial-wellness-app/issues/20) or [#21](https://github.com/natalia-builds/financial-wellness-app/issues/21)), after the wording review.
-5. **Phase 2: connecting people in crisis to programs in Multnomah County.** It starts with research into whether public data sources exist and where program data would come from ([#59](https://github.com/natalia-builds/financial-wellness-app/issues/59), [#3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), then a guided resource finder. It needs no accounts.
-6. **Phase 3: accounts, only if they're needed.** First a decision on whether the project needs accounts at all, weighing the privacy cost ([#61](https://github.com/natalia-builds/financial-wellness-app/issues/61)). Only if the answer is yes would a database and sign-in follow. Nothing here is decided, and the no-accounts promise above holds today.
+2. **Quiz and a two-part home page** that suggest tools without steering ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)).
+3. **First retirement tool** ([#20](https://github.com/natalia-builds/financial-wellness-app/issues/20) or [#21](https://github.com/natalia-builds/financial-wellness-app/issues/21)), after the wording review.
+4. **Phase 2: connecting people in crisis to programs in Multnomah County.** It starts with research into whether public data sources exist and where program data would come from ([#59](https://github.com/natalia-builds/financial-wellness-app/issues/59), [#3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), then a guided resource finder. It needs no accounts.
+5. **Phase 3: accounts, only if they're needed.** First a decision on whether the project needs accounts at all, weighing the privacy cost ([#61](https://github.com/natalia-builds/financial-wellness-app/issues/61)). Only if the answer is yes would a database and sign-in follow. Nothing here is decided, and the no-accounts promise above holds today.
 
 Long-term maintenance is an open question across all phases ([#4](https://github.com/natalia-builds/financial-wellness-app/issues/4)).
 
@@ -79,6 +79,7 @@ Long-term maintenance is an open question across all phases ([#4](https://github
 - **There's no user feedback yet**, because the site hasn't been shared widely.
 - **Rates are national averages**, checked monthly. Real loan offers vary.
 - **A saved budget lives in one browser.** Clearing the browser or switching devices loses it.
+- **The savings goal tool is a simple estimate.** It assumes the same amount every month with nothing taken out, leaves interest out, and doesn't remember a goal between visits. It has no mode for working out the monthly amount needed to reach a goal by a date.
 - **English only**, with no decision yet on other languages.
 - **Long-term maintenance is undecided** ([#4](https://github.com/natalia-builds/financial-wellness-app/issues/4)).
 

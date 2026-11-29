@@ -55,6 +55,10 @@ export const text = {
       title: 'Where your money goes each month',
       summary: 'See what comes in, what goes out, and what is left, using your own numbers.',
     },
+    savingsGoal: {
+      title: 'How long a savings goal could take',
+      summary: 'See how many months a goal could take at different monthly amounts, using your own numbers.',
+    },
   },
   toolsPage: {
     title: 'Tools',
@@ -255,6 +259,68 @@ export const text = {
       'Money is added up before it is rounded, so the totals are not thrown off by rounding.',
       'The tool does not take out taxes or fees. It uses the amounts you type.',
     ],
+  },
+  savingsGoalTool: {
+    title: 'How long a savings goal could take',
+    description: 'See how many months a savings goal could take at different monthly amounts, using your own numbers.',
+    lesson: {
+      title: 'Lesson: why a savings goal helps',
+      paragraphs: [
+        'Saving can feel vague until it has a goal. A goal turns "I should save" into something you can see coming: an amount, and a rough idea of how long it could take. Seeing that time in months can make it feel real, and a goal in sight is easier to keep going toward than one that feels endless.',
+        'Small, regular amounts add up. A first goal can be a small one, and reaching it counts. Putting the same amount aside each month is simple to plan around, and it lets you see how much the time changes if the amount changes a little.',
+        'A cushion is there to be used. If a real cost comes up and you dip into your savings, that is your savings doing their job, not you failing. The goal can simply move back a little.',
+      ],
+    },
+    formHeading: 'Try your numbers',
+    privacy: 'Your numbers stay on your device. Nothing you type here is saved or sent anywhere.',
+    startsEmpty: 'The tool starts empty, because only you know your goal and what you could put aside.',
+    goalLabel: 'Your savings goal ($)',
+    savedLabel: 'Already saved toward it ($)',
+    savedHint: 'Leave this blank if you are starting from nothing.',
+    monthlyLabel: 'What you could save each month ($)',
+    resultsHeading: 'How long it could take',
+    needsJavaScript: 'This tool needs JavaScript. Please turn it on in your browser to see the results.',
+    emptyResults:
+      'Enter your goal and what you could save each month. This area will then show how many months it could take, and about when you would get there.',
+    // Amounts and times in the sentences below are filled in by the page.
+    summary: (monthly: string, goal: string, time: string, when: string) =>
+      `At ${monthly} a month, you'd reach ${goal} in ${time}, around ${when}.`,
+    summaryReached: (saved: string, goal: string) =>
+      `You've already reached this goal: you have ${saved} saved, and the goal is ${goal}. Well done.`,
+    summaryNoDeposit: (goal: string) =>
+      `Without putting money in each month, the goal of ${goal} can't be reached. Enter an amount above to see how long it could take.`,
+    summaryTooLong: (monthly: string, goal: string) =>
+      `At ${monthly} a month, it would take more than 50 years to reach ${goal}. The table shows how the time changes with other amounts.`,
+    fixFields: 'Please check the fields marked above.',
+    invalidGoal: 'Please enter a goal greater than zero, using numbers only.',
+    invalidSaved: 'Please enter an amount of zero or more, using numbers only, or leave it blank.',
+    invalidMonthly: 'Please enter an amount of zero or more, using numbers only.',
+    tableCaption: 'How long the goal could take at different monthly amounts',
+    monthlyColumn: 'Saved each month',
+    timeColumn: 'Time to reach the goal',
+    reachedColumn: 'Month reached',
+    yourAmount: '(your amount)',
+    // Matches the 50-year limit (600 months) in src/lib/savings-goal.ts.
+    tooLong: 'More than 50 years',
+    empty: '—',
+    monthCount: (months: number) => `${months} ${months === 1 ? 'month' : 'months'}`,
+    // Years are approximate, to the nearest half year, so a half is written ½.
+    yearsApprox: (years: number) =>
+      `about ${Number.isInteger(years) ? years : `${Math.floor(years)}½`} years`,
+    aboutHeading: 'About these numbers',
+    aboutIntro: 'This is an estimate. It assumes:',
+    assumptions: [
+      'You put the same amount aside every month, and take nothing out.',
+      'Interest is left out. At a typical savings rate it would shorten the time only slightly, so leaving it out keeps the result on the cautious side.',
+      'Months are always rounded up, so the time shown is never shorter than it would really take.',
+      'The month shown counts forward from the current month. It is a guide, not an exact day.',
+    ],
+    debtLink: {
+      before: 'If you also carry debt, ',
+      linkText: 'the debt and savings tool',
+      linkUrl: '/debt-or-emergency-fund/',
+      after: ' shows what happens when extra money goes toward debt, savings, or both.',
+    },
   },
   creditTool: {
     title: 'How your credit score affects what you pay',
