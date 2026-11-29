@@ -1,0 +1,242 @@
+---
+import { Input } from 'accessible-astro-components';
+import Feedback from '../components/Feedback.astro';
+import Lesson from '../components/Lesson.astro';
+import Base from '../layouts/Base.astro';
+import '../styles/tools.css';
+import { text } from '../text/en';
+
+const t = text.savingsGoalTool;
+---
+
+<Base title={t.title} description={t.description} crumbs={[{ label: text.toolsPage.crumb, href: '/tools/' }, { label: t.title }]}>
+  <h1>{t.title}</h1>
+  <Lesson title={t.lesson.title} paragraphs={t.lesson.paragraphs} />
+
+  <h2>{t.formHeading}</h2>
+  <p class="note">{t.privacy}</p>
+  <p class="note">{t.startsEmpty}</p>
+
+  <form id="goal-form" novalidate>
+    <div class="field">
+      <Input id="goal" name="goal" label={t.goalLabel} inputmode="decimal" autocomplete="off" />
+    </div>
+    <div class="field">
+      <Input id="saved" name="saved" label={t.savedLabel} inputmode="decimal" autocomplete="off" />
+      <p id="saved-hint" class="note" data-hint-for="saved">{t.savedHint}</p>
+    </div>
+    <div class="field">
+      <Input id="monthly" name="monthly" label={t.monthlyLabel} inputmode="decimal" autocomplete="off" />
+    </div>
+  </form>
+
+  <h2>{t.resultsHeading}</h2>
+  <noscript><p>{t.needsJavaScript}</p></noscript>
+  {/* Visible at once. The live region below repeats it, but only after typing pauses. */}
+  <p id="summary">{t.emptyResults}</p>
+  <div id="announcer" class="visually-hidden" role="status"></div>
+
+  <div id="results-table" class="table-wrapper" tabindex="0" role="region" aria-labelledby="results-caption" hidden>
+    <table>
+      <caption id="results-caption">{t.tableCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.monthlyColumn}</th>
+          <th scope="col">{t.timeColumn}</th>
+          <th scope="col">{t.reachedColumn}</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <Feedback tool="savings-goal" />
+
+  <h2>{t.aboutHeading}</h2>
+  <p>{t.aboutIntro}</p>
+  <ul>
+    {t.assumptions.map((assumption) => <li>{assumption}</li>)}
+  </ul>
+  <p>
+    {t.debtLink.before}<a href={t.debtLink.linkUrl}>{t.debtLink.linkText}</a>{t.debtLink.after}
+  </p>
+</Base>
+
+<script>
+  import { readAmount } from '../lib/budget';
+  import { createUsedReporter } from '../lib/count';
+  import { setFieldError } from '../lib/fields';
+  import { approxYears, compareAmounts, monthsToGoal } from '../lib/savings-goal';
+  import type { ComparisonRow } from '../lib/savings-goal';
+  import { text } from '../text/en';
+
+  const t = text.savingsGoalTool;
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const wholeDollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const monthAndYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+
+  const form = document.querySelector<HTMLFormElement>('#goal-form')!;
+  const summary = document.querySelector<HTMLElement>('#summary')!;
+  const announcer = document.querySelector<HTMLElement>('#announcer')!;
+  const tableWrapper = document.querySelector<HTMLElement>('#results-table')!;
+  const tableBody = tableWrapper.querySelector('tbody')!;
+
+  const field = (id: string) => document.querySelector<HTMLInputElement>(`#${id}`)!;
+
+  // Whole dollars when the amount is whole, and cents when it isn't, so $12.34 is never shown as $12.
+  const money = (amount: number) => (Number.isInteger(amount) ? wholeDollars : dollars).format(amount);
+
+  // "10 months", or from 24 months up "30 months (about 2½ years)".
+  function timeText(months: number): string {
+    const years = approxYears(months);
+    return years === null ? t.monthCount(months) : `${t.monthCount(months)} (${t.yearsApprox(years)})`;
+  }
+
+  function addCell(row: HTMLTableRowElement, tag: 'th' | 'td', content: string, scope?: string) {
+    const cell = document.createElement(tag);
+    if (scope) cell.setAttribute('scope', scope);
+    cell.textContent = content;
+    row.appendChild(cell);
+  }
+
+  // The person's own row says so in words, and also gets the highlighted style.
+  function fillTable(rows: ComparisonRow[]) {
+    tableBody.replaceChildren();
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      if (row.isYours) tr.className = 'your-row';
+      addCell(tr, 'th', row.isYours ? `${money(row.monthly)} ${t.yourAmount}` : money(row.monthly), 'row');
+      addCell(tr, 'td', row.result.status === 'months' ? timeText(row.result.months) : t.tooLong);
+      addCell(tr, 'td', row.reachedIn ? monthAndYear.format(row.reachedIn) : t.empty);
+      tableBody.appendChild(tr);
+    }
+    tableWrapper.hidden = rows.length === 0;
+  }
+
+  let announceTimer: number | undefined;
+
+  // Said to screen readers only after typing pauses for a second, not on every keystroke.
+  function announceSoon(message: string) {
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      announcer.textContent = message;
+    }, 1000);
+  }
+
+  // Returns the sentence shown, so it can be announced too.
+  function update(): string {
+    const goal = readAmount(field('goal').value);
+    const saved = readAmount(field('saved').value);
+    const monthly = readAmount(field('monthly').value);
+
+    // A goal of 0 is typed correctly but can't be saved toward, so it is a problem too.
+    const goalIsBad = goal.status === 'invalid' || (goal.status === 'valid' && goal.value <= 0);
+    setFieldError(field('goal'), goalIsBad ? t.invalidGoal : '');
+    setFieldError(field('saved'), saved.status === 'invalid' ? t.invalidSaved : '');
+    setFieldError(field('monthly'), monthly.status === 'invalid' ? t.invalidMonthly : '');
+
+    let message: string;
+    let rows: ComparisonRow[] = [];
+
+    if (goalIsBad || saved.status === 'invalid' || monthly.status === 'invalid') {
+      message = t.fixFields;
+    } else if (goal.status === 'empty') {
+      message = t.emptyResults;
+    } else {
+      // A blank monthly amount reads as 0 here, which is enough to tell whether the goal is already reached.
+      const result = monthsToGoal(goal.value, saved.value, monthly.value);
+      const start = new Date();
+      // $0 typed for the monthly amount is an answer, but a blank is not one yet,
+      // unless the amount already saved meets the goal.
+      if (monthly.status === 'empty' && result.status !== 'reached') {
+        message = t.emptyResults;
+      } else switch (result.status) {
+        case 'reached':
+          message = t.summaryReached(money(saved.value), money(goal.value));
+          break;
+        case 'no-deposit':
+          message = t.summaryNoDeposit(money(goal.value));
+          break;
+        case 'too-long':
+          message = t.summaryTooLong(money(monthly.value), money(goal.value));
+          rows = compareAmounts(goal.value, saved.value, monthly.value, start);
+          break;
+        default: {
+          rows = compareAmounts(goal.value, saved.value, monthly.value, start);
+          const yours = rows.find((row) => row.isYours)!;
+          message = t.summary(
+            money(monthly.value),
+            money(goal.value),
+            timeText(result.months),
+            monthAndYear.format(yours.reachedIn!),
+          );
+        }
+      }
+    }
+
+    summary.textContent = message;
+    fillTable(rows);
+    return message;
+  }
+
+  // The library's Input sets aria-describedby itself, so hints are added here.
+  document.querySelectorAll<HTMLElement>('[data-hint-for]').forEach((hint) => {
+    const id = hint.dataset.hintFor!;
+    field(id).setAttribute('aria-describedby', `${id}-validation ${hint.id}`);
+  });
+
+  // Counts that the calculator was used, once per page view. It sends no numbers.
+  const reportUsed = createUsedReporter('savings-goal');
+
+  form.addEventListener('input', () => announceSoon(update()));
+  form.addEventListener('input', reportUsed);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  update();
+</script>
+
+<style>
+  .visually-hidden {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  /* Very large amounts have no spaces to break at, so they wrap instead of widening the page. */
+  #summary {
+    overflow-wrap: anywhere;
+  }
+
+  /* The rows are made by the page script, so scoped styles can't reach them directly. */
+  .table-wrapper :global(tbody th),
+  .table-wrapper :global(tbody td) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrapper {
+    margin-bottom: 1.5rem;
+  }
+
+  /* The person's own row. It is also marked "(your amount)" in words, so this is never color alone. */
+  .table-wrapper :global(.your-row th),
+  .table-wrapper :global(.your-row td) {
+    background: var(--highlight);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    font-weight: 700;
+  }
+
+  .table-wrapper :global(.your-row th) {
+    border-left: 2px solid var(--accent);
+  }
+
+  .table-wrapper :global(.your-row td:last-child) {
+    border-right: 2px solid var(--accent);
+  }
+</style>
