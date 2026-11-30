@@ -89,6 +89,12 @@ const t = text.budgetTool;
     clear: both;
   }
 
+  /* The group's hint describes the whole group, so it gets room below it and doesn't read
+     as a hint for the first field's label. */
+  fieldset > legend + .note {
+    margin-bottom: 0.5rem;
+  }
+
   .line :global(.input-group input),
   .line select {
     background-color: var(--surface);
