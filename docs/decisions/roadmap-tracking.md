@@ -16,7 +16,7 @@ Where the status of the roadmap should live. The same status was kept in four pl
 
 ## Decision
 
-Each roadmap stage is a GitHub milestone, and every piece of work is an Issue assigned to one. Two labels show readiness: "ready to build" and "needs a detailed plan." This brief explains the order and why, and status lives only in the milestones.
+Each roadmap stage is a GitHub milestone, and every piece of work is an Issue assigned to one. Two labels show readiness: "ready to build" and "needs a detailed plan." The [concept brief](../concept-brief.md) explains the order and why, and status lives only in the milestones.
 
 ## Consequences
 
