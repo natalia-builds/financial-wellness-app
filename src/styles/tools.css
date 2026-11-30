@@ -39,9 +39,20 @@ form {
   gap: 0;
 }
 
+/* An error that wraps onto a second line keeps its icon beside the first line,
+   and the wrapped line sits under the text, not under the icon. The library
+   centers the icon on the whole message, so it is moved to the top here. */
 .field .input-group small {
+  align-items: flex-start;
+  gap: 0.375rem;
   margin-top: 0.25rem;
   font-size: 0.95rem;
+}
+
+/* 0.1em was measured: it puts the icon's middle within about 0.3px of the
+   middle of the first line. 0.2em looks tidier but sits about 1px low. */
+.field .input-group small .icon {
+  margin-top: 0.1em;
 }
 
 .field .input-group input,
