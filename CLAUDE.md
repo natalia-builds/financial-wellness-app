@@ -1,6 +1,6 @@
 # Financial Wellness App
 
-A free, open-source tool that meets people wherever they are financially. See `docs/concept-brief.md` for the vision, principles, and decisions. Treat it as the source of truth. See `docs/operations.md` for how the project runs: publishing, the monthly rate check, the Design System, and where things live.
+A free, open-source tool that meets people wherever they are financially. See `docs/concept-brief.md` for the vision, principles, and a one-line summary of each decision, and `docs/decisions/` for the full record of each one (question, options compared, decision, consequences). Treat them as the source of truth. See `docs/operations.md` for how the project runs: publishing, the monthly rate check, the Design System, and where things live.
 
 ## Accessibility
 
@@ -43,7 +43,7 @@ Everything we build must meet **WCAG 2.2 Level AA**. This applies to every page,
 Anything that matters must end up in the repository or on GitHub, because new sessions start with no memory of earlier ones.
 
 - Keep this file short. Link to details instead of copying them.
-- Update the brief in the same pull request as a change that alters a decision. Record why in the Issue or pull request.
+- Update the decision's record in `docs/decisions/` and its one line in the brief in the same pull request as a change that alters a decision. Record why in the Issue or pull request.
 - Keep open work in GitHub Issues, assigned to a milestone for its roadmap stage and labeled "ready to build" or "needs a detailed plan" when it is build work. What comes next is the earliest open milestone. See [Operations](docs/operations.md).
 - Give each fact one home, and mark replaced decisions as replaced.
 

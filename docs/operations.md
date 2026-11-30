@@ -105,7 +105,7 @@ To switch:
 1. On a new branch, replace the values in `src/layouts/Base.astro`, in both the light and dark blocks.
 2. Change the favicon's `#00695a` to `#1d5a99` in `public/favicon.svg`. Remake `favicon-32.png` at 32px and `apple-touch-icon.png` at 180px with square corners and no transparency, because iOS rounds the corners itself. Change the same color in each file in `public/icons/`.
 3. Check all three pages in a browser at a 375px phone width and in dark mode. Include keyboard focus in the header, an error in a field, and the "Your rate" row.
-4. Merge through a pull request, then update the Design System and the color scheme decision in the [concept brief](concept-brief.md).
+4. Merge through a pull request, then update the Design System and the [color scheme decision](decisions/color-scheme.md), along with its one line in the [concept brief](concept-brief.md).
 
 ## Running it locally
 

@@ -120,7 +120,8 @@ npm run build    # build the finished website
 
 ### Where things live
 
-- [Concept brief](docs/concept-brief.md): vision, principles, decisions, and current status (the source of truth)
+- [Concept brief](docs/concept-brief.md): vision, principles, a one-line summary of each decision, and current status (the source of truth)
+- [Decision records](docs/decisions/README.md): one file for each decision, with the options compared and the consequences
 - [Operations](docs/operations.md): publishing, the monthly rate check, counting visits, and the Design System
 - [Accessibility checks](docs/accessibility-checks.md): what to run before every pull request
 - `src/data/`: published rates, each with its source, period, and date checked
