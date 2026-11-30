@@ -125,14 +125,24 @@ form {
 }
 
 /* A legend normally sits on the fieldset's edge. Floating it across the full width puts it
-   in normal flow, inside the panel. The element after it must clear the float. */
+   in normal flow, inside the panel. The element after it must clear the float.
+   The heading is larger and bolder than the field labels (1.0625rem, 600) and has room below
+   it, so it reads as the group's title, not as one more label. It stays smaller than the
+   budget page's section headings (1.25rem), so each level is a step below the one above. */
 .field-panel > legend {
   display: block;
   float: left;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
   padding: 0;
   width: 100%;
+}
+
+/* A group hint sits close under its heading, because it belongs to it. */
+.field-panel > legend:has(+ .note) {
+  margin-bottom: 0.25rem;
 }
 
 .field-panel > legend + * {

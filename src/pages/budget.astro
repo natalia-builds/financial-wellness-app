@@ -490,8 +490,10 @@ const hintFor = (id: string) => (t.lines as Record<string, { hint?: string }>)[i
 </script>
 
 <style>
+  /* Section headings ("Money coming in") sit above the line panels, whose headings are
+     1.15rem (.field-panel in src/styles/tools.css), so these stay a step larger. */
   h3 {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     margin: 1.5rem 0 0.5rem;
   }
 
