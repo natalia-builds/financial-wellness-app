@@ -26,17 +26,37 @@ html:root .input-group:has([aria-invalid='true']) {
   --text-color: var(--error-text);
 }
 
-/* The lesson box (Accordion). The library hard-codes its own colors and spacing, so variables can't reach them. */
+/* The lesson panel (Accordion). The library hard-codes its own colors and spacing, so variables can't reach them.
+   A soft tinted panel with no outline: the book icon sits in the left column and the lesson in the right.
+   --highlight is used because lessons sit on the page background, where --background would be invisible. */
 .lesson {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.75rem;
   margin: 1rem 0;
-  background: var(--surface);
-  border: 1px solid var(--muted);
+  background: var(--highlight);
+  border: 0;
   border-radius: 8px;
   padding: 0 1rem;
 }
 
 .lesson .accordion {
   margin: 0;
+}
+
+/* 1.5rem tall, centered on the first line of the title (1.25rem text at line-height 1.35)
+   below the title row's 0.75rem of top padding. */
+.lesson .lesson-icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: calc(0.75rem + (1.35 * 1.25rem - 1.5rem) / 2);
+  color: var(--accent);
+}
+
+/* The library puts a 2px dark line above every item; the panel has no outline. */
+.lesson .wrapper {
+  border-block-start: 0;
 }
 
 /* The site's own h2 spacing would leave a gap above the title. */
@@ -51,6 +71,62 @@ html:root .input-group:has([aria-invalid='true']) {
   color: var(--text);
 }
 
+/* Space below the last paragraph matches the space above the title (0.75rem).
+   The library's own padding rule carries Astro's scoping attribute on two parts of the selector,
+   which outranks a plain .lesson rule, so "html" is added and .content is repeated to win. */
+html .lesson .wrapper.variant-chevron .content.content {
+  padding-block-end: 0.75rem;
+}
+
 .lesson .content p {
   margin: 0 0 0.75rem;
+}
+
+.lesson .content p:last-child {
+  margin-bottom: 0;
+}
+
+/* The toggle: a solid triangle, the same size and color as the dropdown arrow
+   (0.8rem wide, 0.4rem tall, var(--text)). It points right when the lesson is closed and down
+   when it is open. It is drawn with a CSS shape, not a text character, so screen readers
+   have nothing to read aloud. The library's own chevron is hidden here. */
+.lesson .icon-chevron svg {
+  display: none;
+}
+
+.lesson .icon-chevron::before {
+  content: '';
+  display: block;
+  width: 0.8rem;
+  height: 0.4rem;
+  background: var(--text);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: rotate(-90deg);
+}
+
+.lesson details[open] .icon-chevron::before {
+  transform: rotate(0deg);
+}
+
+/* Same turning motion as the library's chevron, and none for people who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .lesson .icon-chevron::before {
+    transition: transform var(--transition-duration, 0.3s) var(--transition-easing, ease);
+  }
+}
+
+/* In Windows high contrast mode a drawn shape can disappear and the panel's tint is replaced,
+   so show the library's own chevron (it uses currentColor) and give the panel an outline. */
+@media (forced-colors: active) {
+  .lesson {
+    border: 1px solid CanvasText;
+  }
+
+  .lesson .icon-chevron svg {
+    display: block;
+  }
+
+  .lesson .icon-chevron::before {
+    display: none;
+  }
 }
