@@ -1,6 +1,6 @@
 # Financial Wellness App: Concept Brief
 
-*Draft v0.1, prepared by Natalia*
+*Prepared by Natalia. A living document, with its full history on [GitHub](https://github.com/natalia-builds/financial-wellness-app/commits/main/docs/concept-brief.md).*
 
 ## Vision
 
