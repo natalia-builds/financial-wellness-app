@@ -74,13 +74,28 @@ form {
   background-repeat: no-repeat;
 }
 
-/* In Windows high contrast mode a drawn arrow can disappear, so go back to
-   the browser's own. */
+/* Windows high contrast mode (forced colors) replaces the site's colors with the
+   person's chosen theme and removes drawn arrows like the one above. The
+   browser's own arrow would come back pressed against the edge, so instead the
+   dropdown opts out of that automatic recoloring (forced-color-adjust: none)
+   and is painted with the theme's own system colors: CanvasText for the text,
+   arrow and border, Canvas for the fill, and Highlight for the focus ring. It
+   keeps the same arrow and spacing and still follows the person's theme.
+   !important on the fill outranks the budget lines' scoped surface color
+   (src/components/BudgetLine.astro), which would otherwise show through. */
 @media (forced-colors: active) {
   .field select {
-    appearance: auto;
-    padding-right: 0.5rem;
-    background-image: none;
+    forced-color-adjust: none;
+    color: CanvasText;
+    background-color: Canvas !important;
+    border-color: CanvasText;
+    background-image:
+      linear-gradient(45deg, transparent 50%, CanvasText 50%),
+      linear-gradient(135deg, CanvasText 50%, transparent 50%);
+  }
+
+  .field select:focus-visible {
+    outline-color: Highlight;
   }
 }
 
