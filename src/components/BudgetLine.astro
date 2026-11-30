@@ -21,7 +21,7 @@ const t = text.budgetTool;
 ---
 
 <div class="field line" data-line={id} data-kind={kind} data-own={own ? '' : undefined} hidden={hidden}>
-  <fieldset aria-describedby={hint ? `${id}-hint` : undefined}>
+  <fieldset class="field-panel" aria-describedby={hint ? `${id}-hint` : undefined}>
     <legend>{legend}</legend>
     {hint && <p id={`${id}-hint`} class="note">{hint}</p>}
     {
@@ -62,45 +62,8 @@ const t = text.budgetTool;
 </div>
 
 <style>
-  /* TINTED PANEL (Issue #73). A group of related fields sits on a soft panel in the page's
-     background color, with no outline, and its heading inside at the top. Fields inside use
-     the surface color so they stand out against the tint. This block is kept together
-     because Issue #75 moves it into src/styles/tools.css as a shared rule.
-     The fieldset and legend stay, so screen readers still announce each group's name. */
-  fieldset {
-    background: var(--background);
-    border: 0;
-    border-radius: 6px;
-    margin: 0;
-    min-width: 0;
-    padding: 0.75rem 1rem 1rem;
-  }
-
-  /* A legend normally sits on the fieldset's edge. Floating it across the full width puts it
-     in normal flow, inside the panel. The element after it must clear the float. */
-  legend {
-    float: left;
-    margin-bottom: 0.25rem;
-    padding: 0;
-    width: 100%;
-  }
-
-  fieldset > legend + :global(*) {
-    clear: both;
-  }
-
-  /* The group's hint describes the whole group, so it gets room below it and doesn't read
-     as a hint for the first field's label. */
-  fieldset > legend + .note {
-    margin-bottom: 0.5rem;
-  }
-
-  .line :global(.input-group input),
-  .line select {
-    background-color: var(--surface);
-  }
-  /* END TINTED PANEL */
-
+  /* The tinted panel look comes from .field-panel in src/styles/tools.css, shared with the
+     debt tool. The rules below are only this component's own layout. */
   .line-fields {
     display: grid;
     gap: 0.75rem;

@@ -81,8 +81,8 @@ form {
    and is painted with the theme's own system colors: CanvasText for the text,
    arrow and border, Canvas for the fill, and Highlight for the focus ring. It
    keeps the same arrow and spacing and still follows the person's theme.
-   !important on the fill outranks the budget lines' scoped surface color
-   (src/components/BudgetLine.astro), which would otherwise show through. */
+   !important on the fill outranks the surface color that .field-panel (below)
+   gives the fields, which would otherwise show through. */
 @media (forced-colors: active) {
   .field select {
     forced-color-adjust: none;
@@ -101,6 +101,69 @@ form {
 
 .field .note {
   margin: 0.25rem 0 0;
+}
+
+/* TINTED PANEL (Issues #73 and #75). A group of related fields sits in a fieldset on a soft
+   panel in the page's background color, with no outline, and its heading inside at the top.
+   Used by the budget lines and by the debt tool's three groups. The fieldset and legend stay,
+   so screen readers still announce each group's name with every field inside it.
+   These rules come after the .field rules above on purpose: they are equally specific, so
+   the later rule wins. The fields' fill is set with background-color, never the background
+   shorthand, which would erase the dropdown arrow drawn on select. */
+.field-panel {
+  background: var(--background);
+  border: 0;
+  border-radius: 6px;
+  margin: 0;
+  min-width: 0;
+  padding: 0.75rem 1rem 1rem;
+}
+
+/* Panels stacked one after another get room between them. */
+.field-panel + .field-panel {
+  margin-top: 1rem;
+}
+
+/* A legend normally sits on the fieldset's edge. Floating it across the full width puts it
+   in normal flow, inside the panel. The element after it must clear the float.
+   The heading is larger and bolder than the field labels (1.0625rem, 600) and has room below
+   it, so it reads as the group's title, not as one more label. It stays smaller than the
+   budget page's section headings (1.25rem), so each level is a step below the one above. */
+.field-panel > legend {
+  display: block;
+  float: left;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  width: 100%;
+}
+
+/* A group hint sits close under its heading, because it belongs to it. */
+.field-panel > legend:has(+ .note) {
+  margin-bottom: 0.25rem;
+}
+
+.field-panel > legend + * {
+  clear: both;
+}
+
+/* The group's hint describes the whole group, so it gets room below it and doesn't read
+   as a hint for the first field's label. */
+.field-panel > legend + .note {
+  margin-bottom: 0.5rem;
+}
+
+/* The last field in a stacked panel has no bottom margin, so no empty band sits under it. */
+.field-panel > .field:last-child {
+  margin-bottom: 0;
+}
+
+/* Fields inside use the surface color so they stand out against the tint. */
+.field-panel .input-group input,
+.field-panel select {
+  background-color: var(--surface);
 }
 
 .table-wrapper {
