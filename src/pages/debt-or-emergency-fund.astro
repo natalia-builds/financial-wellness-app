@@ -22,29 +22,38 @@ const sources = [CREDIT_CARD_RATE, SAVINGS_RATE];
   <p class="note">{t.examples}</p>
 
   <form id="plan-form" novalidate>
-    <div class="field">
-      <Input id="debt" name="debt" label={t.debtLabel} inputmode="decimal" autocomplete="off" value="5000" />
-    </div>
-    <div class="field">
-      <Input id="debt-rate" name="debtRate" label={t.debtRateLabel} inputmode="decimal" autocomplete="off" value={String(CREDIT_CARD_RATE.percent)} />
-    </div>
-    <div class="field">
-      <Input id="minimum" name="minimum" label={t.minimumLabel} inputmode="decimal" autocomplete="off" value="150" />
-    </div>
-    <div class="field">
-      <Input id="extra" name="extra" label={t.extraLabel} inputmode="decimal" autocomplete="off" value="100" />
-      <p id="extra-hint" class="note" data-hint-for="extra">{t.extraHint}</p>
-    </div>
-    <div class="field">
-      <Input id="savings" name="savings" label={t.savingsLabel} inputmode="decimal" autocomplete="off" value="0" />
-    </div>
-    <div class="field">
-      <Input id="savings-rate" name="savingsRate" label={t.savingsRateLabel} inputmode="decimal" autocomplete="off" value={String(SAVINGS_RATE.percent)} />
-    </div>
-    <div class="field">
-      <Input id="surprise" name="surprise" label={t.surpriseLabel} inputmode="decimal" autocomplete="off" value="500" />
-      <p id="surprise-hint" class="note" data-hint-for="surprise">{t.surpriseHint(SURPRISE_MONTH)}</p>
-    </div>
+    <fieldset class="field-panel">
+      <legend>{t.debtGroup}</legend>
+      <div class="field">
+        <Input id="debt" name="debt" label={t.debtLabel} inputmode="decimal" autocomplete="off" value="5000" />
+      </div>
+      <div class="field">
+        <Input id="debt-rate" name="debtRate" label={t.debtRateLabel} inputmode="decimal" autocomplete="off" value={String(CREDIT_CARD_RATE.percent)} />
+      </div>
+      <div class="field">
+        <Input id="minimum" name="minimum" label={t.minimumLabel} inputmode="decimal" autocomplete="off" value="150" />
+      </div>
+    </fieldset>
+    <fieldset class="field-panel">
+      <legend>{t.savingsGroup}</legend>
+      <div class="field">
+        <Input id="savings" name="savings" label={t.savingsLabel} inputmode="decimal" autocomplete="off" value="0" />
+      </div>
+      <div class="field">
+        <Input id="savings-rate" name="savingsRate" label={t.savingsRateLabel} inputmode="decimal" autocomplete="off" value={String(SAVINGS_RATE.percent)} />
+      </div>
+    </fieldset>
+    <fieldset class="field-panel">
+      <legend>{t.extraGroup}</legend>
+      <div class="field">
+        <Input id="extra" name="extra" label={t.extraLabel} inputmode="decimal" autocomplete="off" value="100" />
+        <p id="extra-hint" class="note" data-hint-for="extra">{t.extraHint}</p>
+      </div>
+      <div class="field">
+        <Input id="surprise" name="surprise" label={t.surpriseLabel} inputmode="decimal" autocomplete="off" value="500" />
+        <p id="surprise-hint" class="note" data-hint-for="surprise">{t.surpriseHint(SURPRISE_MONTH)}</p>
+      </div>
+    </fieldset>
   </form>
 
   <h2>{t.resultsHeading}</h2>

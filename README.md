@@ -47,7 +47,7 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 - **A tools page** that lists the tools from the basics to planning ahead.
 - **Anonymous feedback:** a "Was this helpful?" question and an optional goal question after each tool's results.
 
-<img src="docs/images/debt-or-savings-tool.png" width="600" alt="The 'Paying down debt or building savings' tool. Example numbers ($5,000 owed at 22.36% interest, $100 extra each month, a $500 surprise expense) produce a table comparing three choices: all extra to debt pays the debt off in 29 months, half and half in 37 months, and all to savings in 53 months, with the interest paid and savings for each. A note above says there is no single right answer and the choice is yours.">
+<img src="docs/images/debt-or-savings-tool.png" width="600" alt="The 'Paying down debt or building savings' tool. Its seven fields sit in three tinted panels headed 'Your debt', 'Your savings', and 'Extra money and surprises'. Example numbers ($5,000 owed at 22.36% interest, $100 extra each month, a $500 surprise expense) produce a table comparing three choices: all extra to debt pays the debt off in 29 months, half and half in 37 months, and all to savings in 53 months, with the interest paid and savings for each. A note above says there is no single right answer and the choice is yours.">
 
 ## Design decisions and tradeoffs
 
