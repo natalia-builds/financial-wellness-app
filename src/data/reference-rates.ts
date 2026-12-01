@@ -6,13 +6,13 @@ export const CREDIT_CARD_RATE = {
   name: 'Federal Reserve, Consumer Credit G.19, credit card accounts assessed interest',
   period: 'August 2026',
   url: 'https://www.federalreserve.gov/releases/g19/current/',
-  lastChecked: 'November 2, 2026',
+  lastChecked: 'December 1, 2026',
 };
 
 export const SAVINGS_RATE = {
-  percent: 0.38,
+  percent: 0.39,
   name: 'FDIC, national rate for savings accounts',
-  period: 'October 19, 2026',
+  period: 'November 16, 2026',
   url: 'https://www.fdic.gov/national-rates-and-rate-caps',
-  lastChecked: 'November 2, 2026',
+  lastChecked: 'December 1, 2026',
 };
