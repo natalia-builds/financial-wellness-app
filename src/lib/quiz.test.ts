@@ -54,11 +54,11 @@ describe('the points table', () => {
 
 describe('score and starting group', () => {
   it('scores all top answers 100, planning ahead, with no 2-1-1', () => {
-    // 24 of 24. Every area is at 100%, so the tie order puts Spend (budget) first.
+    // 24 of 24. No area is below 100%, so there is no weakest area: the planning-ahead tool leads.
     expect(quizResult({ scored: TOP })).toEqual({
       score: 100,
       startingGroup: 'planning-ahead',
-      firstTool: 'budget',
+      firstTool: 'savings-goal',
       help: 'none',
     });
   });
@@ -219,6 +219,17 @@ describe('first tool', () => {
     // Spend skipped, so it can't count as 0%. Borrow 3 ÷ 4 = 75% is the only area under 100%.
     const scored: Scored = { ...TOP, 'in-and-out': 'prefer-not', 'bills-on-time': 'prefer-not', debt: 'manageable' };
     expect(quizResult({ scored }).firstTool).toBe('debt');
+  });
+
+  it('leads with the planning-ahead tool when every answer gets full points, even with some skipped', () => {
+    // 4 answers, each 4 of 4: 16 of 16 = 100. Plan skipped, Spend, Save and Borrow at 100%.
+    const scored: Scored = { ...TOP, 'savings-cover': 'prefer-not', 'long-term-goal': 'prefer-not' };
+    expect(quizResult({ scored })).toEqual({ score: 100, startingGroup: 'planning-ahead', firstTool: 'savings-goal', help: 'none' });
+  });
+
+  it('still follows the weakest area when one is just below full points', () => {
+    // Spend (4 + 3) ÷ 8 = 87.5%, every other area 100%: the budget leads, not the planning-ahead tool.
+    expect(quizResult({ scored: { ...TOP, 'bills-on-time': 'most' } }).firstTool).toBe('budget');
   });
 
   it('breaks a tie in the order Spend, Save, Borrow, Plan', () => {

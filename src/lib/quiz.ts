@@ -19,6 +19,11 @@ export const AREA_TOOL: Record<Area, ToolKey> = {
   plan: 'savings-goal',
 };
 
+// When no answered area is below full points, there is no weakest area to point at.
+// The score is then 100, so the person is in planning ahead, and this tool leads.
+// Change it when a retirement tool exists.
+export const PLANNING_AHEAD_TOOL: ToolKey = 'savings-goal';
+
 // "Prefer not to say". Every question accepts it. It earns no points and is left out of the score.
 export const PREFER_NOT = 'prefer-not';
 
@@ -164,7 +169,7 @@ export function quizResult({ urgent = [], scored = {} }: QuizAnswers): QuizResul
   return {
     score,
     startingGroup: enough ? groupFor(score) : null,
-    firstTool: enough && lowest !== null ? AREA_TOOL[lowest] : null,
+    firstTool: !enough || lowest === null ? null : lowestShare < 1 ? AREA_TOOL[lowest] : PLANNING_AHEAD_TOOL,
     help: hasUrgentNeed(urgent) ? 'first' : warning ? 'beside' : 'none',
   };
 }
