@@ -3,6 +3,7 @@
 // The result is only used to choose what to show. The page never shows a score or a level.
 // Pure functions only, and nothing here is saved or sent. Wording belongs in src/text/en.ts.
 
+import { groupTools } from './tools';
 import type { Tool } from './tools';
 
 type ToolKey = Tool['key'];
@@ -17,6 +18,12 @@ export const AREA_TOOL: Record<Area, ToolKey> = {
   save: 'savings-goal',
   borrow: 'debt',
   plan: 'savings-goal',
+};
+
+// The second tool the record names for an area, shown right after the first.
+export const AREA_SECOND_TOOL: Partial<Record<Area, ToolKey>> = {
+  save: 'debt',
+  borrow: 'credit',
 };
 
 // When no answered area is below full points, there is no weakest area to point at.
@@ -85,6 +92,14 @@ export interface QuizAnswers {
 
 export type StartingGroup = 'basics' | 'building-habits' | 'planning-ahead';
 
+// The tools in each starting group. These are the quiz's own groups, not the tools page's.
+// Add the retirement tool to planning ahead when it exists.
+export const GROUP_TOOLS: Record<StartingGroup, readonly ToolKey[]> = {
+  basics: ['budget', 'debt'],
+  'building-habits': ['debt', 'savings-goal'],
+  'planning-ahead': ['savings-goal'],
+};
+
 // Where 2-1-1 goes in the results: above everything, alongside the tools, or not shown.
 export type HelpLevel = 'first' | 'beside' | 'none';
 
@@ -92,6 +107,7 @@ export interface QuizResult {
   score: number | null; // 0 to 100, not rounded. null when nothing was scored.
   startingGroup: StartingGroup | null; // null means "show all tools".
   firstTool: ToolKey | null; // null means "show all tools".
+  secondTool: ToolKey | null; // null when the record names no second tool.
   help: HelpLevel;
 }
 
@@ -170,6 +186,36 @@ export function quizResult({ urgent = [], scored = {} }: QuizAnswers): QuizResul
     score,
     startingGroup: enough ? groupFor(score) : null,
     firstTool: !enough || lowest === null ? null : lowestShare < 1 ? AREA_TOOL[lowest] : PLANNING_AHEAD_TOOL,
+    // Only a weakest area has a second tool. At full points there is none.
+    secondTool: !enough || lowest === null || lowestShare === 1 ? null : (AREA_SECOND_TOOL[lowest] ?? null),
     help: hasUrgentNeed(urgent) ? 'first' : warning ? 'beside' : 'none',
   };
+}
+
+// What the page shows. It holds no score and no group, so neither can reach the page.
+export type QuizView =
+  // Too few answers to suggest a start, or something went wrong: list every tool.
+  | { help: HelpLevel; first: null; others: ToolKey[] }
+  // A suggestion: the first tool, then any others, with no tool listed twice.
+  | { help: HelpLevel; first: ToolKey; others: ToolKey[] };
+
+function allTools(): ToolKey[] {
+  return groupTools().flatMap((group) => group.tools.map((tool) => tool.key));
+}
+
+export function quizView(answers: QuizAnswers): QuizView {
+  let result: QuizResult;
+  try {
+    result = quizResult(answers);
+  } catch {
+    // A mistake in the page must never hide help from someone with an urgent need,
+    // so 2-1-1 goes first, above every tool.
+    return { help: 'first', first: null, others: allTools() };
+  }
+
+  const { startingGroup, firstTool, secondTool, help } = result;
+  if (startingGroup === null || firstTool === null) return { help, first: null, others: allTools() };
+
+  const others = [...(secondTool ? [secondTool] : []), ...GROUP_TOOLS[startingGroup]];
+  return { help, first: firstTool, others: [...new Set(others)].filter((key) => key !== firstTool) };
 }

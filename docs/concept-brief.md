@@ -103,13 +103,14 @@ The monthly rate check could grow into Tier 1, but the stakes are much higher. A
 
 ## Current Status
 
-As of November 2026, Phase 1 has started and the [site is live](https://financial-wellness-app.pages.dev).
+As of December 2026, Phase 1 has started and the [site is live](https://financial-wellness-app.pages.dev).
 
 - **Built:** four tools, each with a short lesson, [how a credit score affects what you pay](https://financial-wellness-app.pages.dev/credit-score-and-interest/), [where your money goes each month](https://financial-wellness-app.pages.dev/budget/) (a budget), [paying down debt or building savings](https://financial-wellness-app.pages.dev/debt-or-emergency-fund/), and [how long a savings goal could take](https://financial-wellness-app.pages.dev/savings-goal/).
 - **Why these first:** conversations with many people about finance basics pointed to the first two topics, credit scores and debt or savings, so building started without a separate round of validation interviews.
 - **Also built:** a [tools page](https://financial-wellness-app.pages.dev/tools/) that groups the tools from simplest to most advanced.
-- **Also built:** the Phase 1 success measures ([Issue #23](https://github.com/natalia-builds/financial-wellness-app/issues/23)): anonymous page visit and calculator use totals, with "Was this helpful?" and an optional goal question under each tool's results.
-- **Not built yet:** the quiz, the Tier 3 planning tools such as retirement, and Tier 1.
+- **Also built:** a short [quiz on the home page](https://financial-wellness-app.pages.dev) that suggests where to start without showing a score or level ([Issue #90](https://github.com/natalia-builds/financial-wellness-app/issues/90)). The new home page layout is not built yet ([Issue #92](https://github.com/natalia-builds/financial-wellness-app/issues/92)).
+- **Also built:** the Phase 1 success measures ([Issue #23](https://github.com/natalia-builds/financial-wellness-app/issues/23)): anonymous page visit and calculator use totals, with "Was this helpful?" and an optional goal question under each tool's results. The quiz counts only that it was finished, and its own "Was this helpful?" answer.
+- **Not built yet:** the Tier 3 planning tools such as retirement, and Tier 1.
 - **Before sharing widely:** the launch checks in [Issue #16](https://github.com/natalia-builds/financial-wellness-app/issues/16), including a qualified review of the wording.
 
 ## Roadmap

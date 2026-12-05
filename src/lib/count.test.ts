@@ -1,14 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
+import quizComponent from '../components/Quiz.astro?raw';
 import { COUNT_ENDPOINT, COUNT_SCRIPT } from './analytics';
 import {
   createUsedReporter,
   feedbackEvent,
   isLiveSite,
   QUESTIONS,
+  QUIZ_KEY,
   sendEvent,
   startCounting,
   usedEvent,
 } from './count';
+import type { CountedKey } from './count';
 import { TOOLS } from './tools';
 
 const live = { hostname: 'financial-wellness-app.pages.dev' };
@@ -24,7 +27,8 @@ describe('event names', () => {
   });
 
   it('never starts with a slash, which GoatCounter does not allow, for any tool or answer', () => {
-    const names = TOOLS.flatMap(({ key }) => [
+    const keys: CountedKey[] = [...TOOLS.map((tool) => tool.key), QUIZ_KEY];
+    const names = keys.flatMap((key) => [
       usedEvent(key),
       ...(Object.keys(QUESTIONS) as (keyof typeof QUESTIONS)[]).flatMap((question) =>
         QUESTIONS[question].map((answer) => feedbackEvent(question, key, answer as never)),
@@ -135,6 +139,32 @@ describe('startCounting', () => {
       createElement: () => ({ src: '', async: false, setAttribute: () => {} }),
     };
     expect(() => startCounting(doc, { location: live })).not.toThrow();
+  });
+});
+
+describe('the quiz', () => {
+  it('is counted as "used/quiz", once, with nothing else in it', () => {
+    const count = vi.fn();
+    const win = { location: live, goatcounter: { count } };
+    const reportUsed = createUsedReporter(QUIZ_KEY, (name) => sendEvent(name, win));
+    reportUsed();
+    reportUsed();
+    expect(count.mock.calls).toEqual([[{ path: 'used/quiz', event: true }]]);
+    expect(feedbackEvent('helpful', QUIZ_KEY, 'yes')).toBe('helpful/quiz/yes');
+  });
+
+  it('sends nothing from a preview address', () => {
+    const count = vi.fn();
+    const win = { location: { hostname: 'quiz-form.financial-wellness-app.pages.dev' }, goatcounter: { count } };
+    createUsedReporter(QUIZ_KEY, (name) => sendEvent(name, win))();
+    expect(count).not.toHaveBeenCalled();
+  });
+
+  it('gives the page script no other way to send, so answers can\'t be sent', () => {
+    const script = quizComponent.slice(quizComponent.indexOf('<script>'), quizComponent.indexOf('</script>'));
+    expect(script).toContain('createUsedReporter(QUIZ_KEY)');
+    expect(script.match(/reportUsed\(.*?\)/g)).toEqual(['reportUsed()']);
+    expect(script).not.toMatch(/sendEvent|goatcounter|fetch\(|sendBeacon|XMLHttpRequest|localStorage|sessionStorage|document\.cookie|indexedDB/);
   });
 });
 

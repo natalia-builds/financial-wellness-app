@@ -1,5 +1,6 @@
 ---
 import { Card } from 'accessible-astro-components';
+import Quiz from '../components/Quiz.astro';
 import Base from '../layouts/Base.astro';
 import { groupTools } from '../lib/tools';
 import '../styles/cards.css';
@@ -12,6 +13,7 @@ const tools = groupTools().flatMap((group) => group.tools);
 <Base title={t.title} description={t.description}>
   <h1>{t.heading}</h1>
   <p>{t.intro}</p>
+  <Quiz />
   <h2>{t.toolsHeading}</h2>
   <ul class="tool-list">
     {

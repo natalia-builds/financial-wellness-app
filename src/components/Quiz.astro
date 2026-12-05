@@ -1,0 +1,219 @@
+---
+// The home page quiz: the form and its results. The questions, scoring, and
+// routing live in src/lib/quiz.ts, and the wording in src/text/en.ts.
+// Nothing is saved or sent: answers are gone when the page closes. The only
+// counts are "used/quiz" and the "Was this helpful?" answer.
+// The result never includes a score or a group, so neither can show on the page.
+import { Button, Card, Checkbox, Fieldset, Radio } from 'accessible-astro-components';
+import { QUIZ_KEY } from '../lib/count';
+import { PREFER_NOT, QUESTIONS, URGENT_NEEDS } from '../lib/quiz';
+import type { QuestionId } from '../lib/quiz';
+import { groupTools } from '../lib/tools';
+import '../styles/cards.css';
+import '../styles/tools.css';
+import { text } from '../text/en';
+import Feedback from './Feedback.astro';
+
+const t = text.quiz;
+const help = text.budgetTool.help;
+const tools = groupTools().flatMap((group) => group.tools);
+
+const urgent = [...URGENT_NEEDS, 'none' as const].map((id) => ({ id: id as string, label: t.urgent.answers[id] }));
+urgent.push({ id: PREFER_NOT, label: t.preferNot });
+
+const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((id) => {
+  const wording: { question: string; answers: Record<string, string> } = t.questions[id];
+  return {
+    id,
+    question: wording.question,
+    answers: [
+      ...Object.keys(QUESTIONS[id].points).map((answer) => ({ id: answer, label: wording.answers[answer] })),
+      { id: PREFER_NOT, label: t.preferNot },
+    ],
+  };
+});
+---
+
+<section class="quiz" aria-labelledby="quiz-heading">
+  <h2 id="quiz-heading">{t.heading}</h2>
+  <p>{t.intro}</p>
+  <noscript><p>{t.needsJavaScript}</p></noscript>
+
+  {/* Hidden until the script runs. Without it, sending the form would reload the page
+      with the answers in the address, which would send them to the server. */}
+  <form id="quiz-form" autocomplete="off" hidden>
+    <Fieldset name="urgent" legend={t.urgent.question} variant="minimal" class="field-panel" aria-describedby="urgent-hint">
+      <p id="urgent-hint" class="note">{t.urgent.hint}</p>
+      {urgent.map((answer) => <Checkbox id={`quiz-urgent-${answer.id}`} name="urgent" value={answer.id} label={answer.label} />)}
+    </Fieldset>
+    {
+      questions.map((question) => (
+        <Fieldset name={question.id} legend={question.question} variant="minimal" class="field-panel">
+          {question.answers.map((answer) => (
+            <Radio id={`quiz-${question.id}-${answer.id}`} name={question.id} value={answer.id} label={answer.label} />
+          ))}
+        </Fieldset>
+      ))
+    }
+    <div class="submit">
+      <Button htmlType="submit">{t.button}</Button>
+    </div>
+  </form>
+
+  {/* Focus moves to the heading when results appear, so they aren't also a live region:
+      that would read them twice. */}
+  <div id="quiz-results" hidden>
+    <h2 id="quiz-results-heading" tabindex="-1">{t.resultsHeading}</h2>
+    <p id="quiz-help-first" class="help" hidden>
+      {t.helpFirst}<a href={help.linkUrl}>{help.linkText}</a>{t.helpAfter}
+    </p>
+    <div id="quiz-first" hidden>
+      <h3>{t.firstHeading}</h3>
+      <ul class="tool-list"></ul>
+    </div>
+    <p id="quiz-help-beside" class="help" hidden>
+      {t.helpBeside}<a href={help.linkUrl}>{help.linkText}</a>{t.helpAfter}
+    </p>
+    <p id="quiz-too-few" hidden>{t.tooFew}</p>
+    <div id="quiz-others" hidden>
+      <h3 data-suggested={t.othersHeading} data-all={t.allHeading}></h3>
+      <ul class="tool-list"></ul>
+    </div>
+    <p><a href="/tools/">{t.allToolsLink}</a></p>
+  </div>
+
+  {/* The cards for the results, drawn ahead of time. The script copies the ones it needs. */}
+  {
+    tools.map((tool) => (
+      <template data-tool-card={tool.key}>
+        <li>
+          <Card title={text.toolList[tool.key].title} url={tool.url} img={tool.icon} width={44} height={44} headingLevel="h4">
+            {text.toolList[tool.key].summary}
+          </Card>
+        </li>
+      </template>
+    ))
+  }
+
+  <div id="quiz-feedback" hidden>
+    <Feedback tool={QUIZ_KEY} helpfulOnly note={text.feedback.quizNote} />
+  </div>
+</section>
+
+<script>
+  import { createUsedReporter, QUIZ_KEY } from '../lib/count';
+  import { PREFER_NOT, QUESTIONS, quizView } from '../lib/quiz';
+  import type { QuizAnswers } from '../lib/quiz';
+  import type { Tool } from '../lib/tools';
+
+  const find = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+
+  const form = find<HTMLFormElement>('#quiz-form');
+  const results = find('#quiz-results');
+  const resultsHeading = find('#quiz-results-heading');
+  const helpFirst = find('#quiz-help-first');
+  const helpBeside = find('#quiz-help-beside');
+  const tooFew = find('#quiz-too-few');
+  const first = find('#quiz-first');
+  const others = find('#quiz-others');
+  const othersHeading = others.querySelector('h3')!;
+  const feedback = find('#quiz-feedback');
+
+  // "None of these" and "Prefer not to say" clear the other boxes, and ticking
+  // a need clears those two.
+  const urgentBoxes = [...form.querySelectorAll<HTMLInputElement>('input[name="urgent"]')];
+  const standsAlone = (box: HTMLInputElement) => box.value === 'none' || box.value === PREFER_NOT;
+
+  form.addEventListener('change', (event) => {
+    const changed = event.target as HTMLInputElement;
+    if (changed.name !== 'urgent' || !changed.checked) return;
+    for (const box of urgentBoxes) {
+      if (box !== changed && (standsAlone(changed) || standsAlone(box))) box.checked = false;
+    }
+  });
+
+  function readAnswers(): QuizAnswers {
+    const data = new FormData(form);
+    const scored: Record<string, string> = {};
+    for (const question of Object.keys(QUESTIONS)) {
+      const answer = data.get(question);
+      if (typeof answer === 'string') scored[question] = answer;
+    }
+    // quizView checks every id, so an unexpected one can't slip through.
+    return { urgent: data.getAll('urgent'), scored } as QuizAnswers;
+  }
+
+  function showTools(section: HTMLElement, keys: Tool['key'][]) {
+    const cards = keys.map((key) => find<HTMLTemplateElement>(`template[data-tool-card="${key}"]`).content.cloneNode(true));
+    section.querySelector('ul')!.replaceChildren(...cards);
+    section.hidden = keys.length === 0;
+  }
+
+  // Counts that the quiz was finished, once per page view. It carries no answers.
+  const reportUsed = createUsedReporter(QUIZ_KEY);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const view = quizView(readAnswers());
+
+    helpFirst.hidden = view.help !== 'first';
+    helpBeside.hidden = view.help !== 'beside';
+    tooFew.hidden = view.first !== null;
+    showTools(first, view.first === null ? [] : [view.first]);
+    othersHeading.textContent = view.first === null ? othersHeading.dataset.all! : othersHeading.dataset.suggested!;
+    showTools(others, view.others);
+
+    results.hidden = false;
+    feedback.hidden = false;
+    resultsHeading.focus();
+    reportUsed();
+  });
+
+  form.hidden = false;
+</script>
+
+<style>
+  .quiz {
+    margin-bottom: 2rem;
+  }
+
+  /* The library wraps a fieldset's content, so the shared hint spacing can't reach this one. */
+  .quiz :global(.field-panel > legend:has(+ .fieldset-group > .note)) {
+    margin-bottom: 0.25rem;
+  }
+
+  #urgent-hint {
+    margin: 0 0 0.5rem;
+  }
+
+  .submit {
+    margin-top: 1rem;
+  }
+
+  /* Each choice is at least 24px tall, and a long one wraps beside its box. */
+  .quiz :global(.checkbox-group),
+  .quiz :global(.radio-group) {
+    align-items: start;
+    column-gap: 0.5rem;
+    padding-block: 0.25rem;
+  }
+
+  .quiz :global(.checkbox-group input),
+  .quiz :global(.radio-group input) {
+    margin: 0.3em 0 0;
+  }
+
+  .quiz :global(.checkbox-group label),
+  .quiz :global(.radio-group label) {
+    min-height: 1.5rem;
+  }
+
+  .help {
+    margin: 1rem 0;
+  }
+
+  #quiz-results h3 {
+    font-size: 1.1rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+</style>

@@ -24,6 +24,81 @@ export const text = {
     toolsHeading: 'Tools',
     allToolsLink: 'See all tools',
   },
+  // The home page quiz. The questions and answers come from docs/decisions/home-page-quiz.md,
+  // and each answer is named by its id in src/lib/quiz.ts.
+  quiz: {
+    heading: 'A quick money check-up',
+    intro: 'Answer what you like to see some places to start. This is a rough guide, not a measurement, and your answers never leave this page.',
+    needsJavaScript: 'This quiz needs JavaScript. Please turn it on in your browser, or pick a tool below.',
+    preferNot: 'Prefer not to say',
+    urgent: {
+      question: 'Is any of these happening now?',
+      hint: 'Tick any that apply. Choosing "None of these" or "Prefer not to say" clears the other boxes.',
+      answers: {
+        housing: 'Worry about losing housing in the next month',
+        food: 'Running out of food, or worry about it, without money to get more',
+        utilities: 'A gas, electric, or water shutoff, or a shutoff notice',
+        none: 'None of these',
+      },
+    },
+    questions: {
+      'in-and-out': {
+        question: 'In a usual month, how does what comes in compare with what goes out?',
+        answers: {
+          'less-goes-out': 'Less goes out',
+          'about-the-same': 'About the same',
+          'more-goes-out': 'More goes out',
+        },
+      },
+      'bills-on-time': {
+        question: 'How often are bills paid on time?',
+        answers: { all: 'All', most: 'Most', some: 'Some', 'few-or-none': 'Few or none' },
+      },
+      'surprise-expense': {
+        question: 'If a $400 expense came up tomorrow, how would you cover it?',
+        answers: {
+          'cash-or-savings': 'Cash or savings',
+          'card-paid-next-month': 'A credit card paid off next month',
+          'borrow-or-card-balance': 'Borrowing or a card balance',
+          'could-not-cover': 'Couldn\'t cover it',
+        },
+      },
+      'savings-cover': {
+        question: 'About how long could savings cover your usual costs?',
+        answers: {
+          none: 'None',
+          'under-1-month': 'Under a month',
+          '1-to-2-months': '1–2 months',
+          '3-to-5-months': '3–5 months',
+          '6-months-or-more': '6 months or more',
+        },
+      },
+      debt: {
+        question: 'How does your debt feel right now?',
+        answers: {
+          'no-debt': 'No debt',
+          manageable: 'Manageable',
+          'hard-to-keep-up': 'Hard to keep up with',
+          'more-than-can-handle': 'More than I can handle',
+        },
+      },
+      'long-term-goal': {
+        question: 'Are you putting money toward a longer-term goal, such as retirement or a home?',
+        answers: { regularly: 'Regularly', 'now-and-then': 'Now and then', 'not-now': 'Not right now' },
+      },
+    },
+    button: 'See where you might start',
+    resultsHeading: 'Where you might start',
+    // 2-1-1 wording. The link itself is the budget tool's, in budgetTool.help.
+    helpFirst: 'If you need help now with housing, food, or utilities, you can dial 2-1-1 or visit ',
+    helpBeside: 'If money is tight right now, you can also find help by dialing 2-1-1 or visiting ',
+    helpAfter: '. It works in most of the US.',
+    firstHeading: 'A tool to try first',
+    othersHeading: 'Other tools that may help',
+    allHeading: 'All the tools',
+    tooFew: 'There are not enough answers to suggest a starting place, so here are all the tools. Pick any that interests you.',
+    allToolsLink: 'See all tools on the tools page',
+  },
   // The two questions under each tool's results. Answers are counted as totals (see src/lib/count.ts).
   feedback: {
     heading: 'Tell us how it went',
@@ -40,6 +115,7 @@ export const text = {
     },
     thanks: 'Thank you for letting us know.',
     note: 'Answers are counted as totals. There are no cookies, and the numbers you typed are never sent.',
+    quizNote: 'Answers are counted as totals. There are no cookies, and your quiz answers are never sent.',
   },
   // Card wording for each tool in src/lib/tools.ts, found by the tool's key.
   toolList: {

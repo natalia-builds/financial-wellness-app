@@ -23,7 +23,7 @@ A free, open-source tool that meets people wherever they are financially. It con
 
 ## Status
 
-**In progress.** Phase 1 is live with four calculators, each with a short lesson. It hasn't been shared widely yet. First come testing with screen reader users and a review of the wording by a qualified person.
+**In progress.** Phase 1 is live with four calculators, each with a short lesson, and a short quiz on the home page that suggests where to start. It hasn't been shared widely yet. First come testing with screen reader users and a review of the wording by a qualified person.
 
 ## Who it's for and the problem it solves
 
@@ -39,13 +39,14 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 
 ## What it does today
 
+- **A quick money check-up on the home page:** seven optional questions that suggest a tool to try first, without showing a score or level. An urgent need with housing, food, or utilities puts 2-1-1 at the top. The answers never leave the page and nothing is saved.
 - **How a credit score affects what you pay:** see what the same car loan costs at different credit scores, using published average rates.
 - **Where your money goes each month:** a budget that shows what comes in, what goes out, and what's left, using your own numbers. When costs are higher than income, it says so plainly and points to 2-1-1 for local help.
 - **Paying down debt or building savings:** see what happens when extra money goes toward debt, savings, or both. The tool shows the results and leaves the choice to the person.
 - **How long a savings goal could take:** enter a goal, what is already saved, and what could go in each month. The tool shows how many months it could take and about when the goal would be reached, next to the same goal at half, one and a half times, and double the monthly amount. Months are always rounded up, and the tool says plainly when a goal can't be reached.
 - **A short lesson above each tool** that explains the idea before people try it with their own numbers.
 - **A tools page** that lists the tools from the basics to planning ahead.
-- **Anonymous feedback:** a "Was this helpful?" question and an optional goal question after each tool's results.
+- **Anonymous feedback:** a "Was this helpful?" question after the quiz results and after each tool's results, plus an optional goal question after each tool's results.
 
 <img src="docs/images/debt-or-savings-tool.png" width="600" alt="The 'Paying down debt or building savings' tool. Its seven fields sit in three tinted panels headed 'Your debt', 'Your savings', and 'Extra money and surprises'. Example numbers ($5,000 owed at 22.36% interest, $100 extra each month, a $500 surprise expense) produce a table comparing three choices: all extra to debt pays the debt off in 29 months, half and half in 37 months, and all to savings in 53 months, with the interest paid and savings for each. A note above says there is no single right answer and the choice is yours.">
 
@@ -64,7 +65,7 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 Live progress for each stage is on the [milestones page](https://github.com/natalia-builds/financial-wellness-app/milestones).
 
 1. **Launch checks:** screen reader testing, a full accessibility review, real-device testing, and a qualified review of the wording ([#16](https://github.com/natalia-builds/financial-wellness-app/issues/16)). Then share with a small group and gather feedback.
-2. **A short financial health quiz and a two-part home page.** The quiz suggests where to start without showing a score or level, and points to 2-1-1 first when something is urgent ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)).
+2. **A short financial health quiz and a two-part home page.** The quiz is built: it suggests where to start without showing a score or level, and points to 2-1-1 first when something is urgent ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)). The new home page layout is next ([#92](https://github.com/natalia-builds/financial-wellness-app/issues/92)).
 3. **First retirement tool** ([#20](https://github.com/natalia-builds/financial-wellness-app/issues/20) or [#21](https://github.com/natalia-builds/financial-wellness-app/issues/21)), after the wording review.
 4. **Phase 2: connecting people in crisis to programs in Multnomah County.** It starts with research into whether public data sources exist and where program data would come from ([#59](https://github.com/natalia-builds/financial-wellness-app/issues/59), [#3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), then a guided resource finder. It needs no accounts.
 5. **Phase 3: accounts, only if they're needed.** First a decision on whether the project needs accounts at all, weighing the privacy cost ([#61](https://github.com/natalia-builds/financial-wellness-app/issues/61)). Only if the answer is yes would a database and sign-in follow. Nothing here is decided, and the no-accounts promise above holds today.
@@ -76,6 +77,7 @@ Long-term maintenance is an open question across all phases ([#4](https://github
 - **The crisis stage isn't built.** Today it's a pointer to 2-1-1, not program matching.
 - **Accessibility isn't fully verified.** Each change gets automated and manual checks, but there's been no full WCAG 2.2 AA review and no testing by someone who uses a screen reader every day.
 - **The wording hasn't had a qualified review yet.**
+- **The quiz is a rough guide, not a measurement.** Its questions, points, and cutoffs are the project's own and haven't been validated with people.
 - **There's no user feedback yet**, because the site hasn't been shared widely.
 - **Rates are national averages**, checked monthly. Real loan offers vary.
 - **A saved budget lives in one browser.** Clearing the browser or switching devices loses it.
@@ -91,7 +93,7 @@ Open the [live site](https://financial-wellness-app.pages.dev). There is nothing
 
 ### First steps
 
-1. **Pick a tool** from the home page, or open the tools page for the full list.
+1. **Pick a tool** from the home page, or open the tools page for the full list. Not sure which? Answer the quick money check-up on the home page.
 2. **Read the short lesson** above the tool. It explains the idea before you try it with your own numbers.
 3. **Enter your own numbers.** Nothing you type is sent anywhere.
 4. **Optional, in the budget tool:** tick **Remember my numbers on this device** to keep them for next time. Untick the box to erase them.
