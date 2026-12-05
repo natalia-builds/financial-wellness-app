@@ -48,7 +48,7 @@ The home page has two parts: a short quiz, and a way to go straight to the tools
 
 **Where the results point.**
 
-- **Starting group:** below 40 starts with the basics (budget, and debt or savings); 40 to 79 with building habits; 80 and above with planning ahead (the savings goal tool, and retirement once it exists).
+- **Starting group:** below 40 starts with the basics (budget, and debt or savings); 40 to 79 with building habits (debt or savings, and the savings goal tool, the same as the tools page's Building habits group); 80 and above with planning ahead (the savings goal tool, and retirement once it exists).
 - **First tool:** the area with the lowest share of its possible points decides which tool is shown first. Shares are compared, not raw points, because the areas have different numbers of questions. A tie goes to the earlier area in the order Spend, Save, Borrow, Plan. When no answered area is below full points, there is no weakest area, so the planning-ahead tool leads instead (the savings goal tool today). Without this rule, a perfect score would lead with the budget through the tie order. Spend leads to the budget; Save to the savings goal tool, or debt or savings; Borrow to debt or savings, then credit score; Plan to the savings goal tool.
 - **2-1-1 first:** any urgent need in Part 1 puts 2-1-1 and 211.org at the top of the results, with everything else below.
 - **2-1-1 beside the tools:** a score below 40, "more goes out" in the first Spend question, or "couldn't cover it" in the $400 question shows 2-1-1 alongside the suggested tools, in gentle wording like the budget tool's.
