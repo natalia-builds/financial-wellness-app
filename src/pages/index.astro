@@ -7,12 +7,17 @@ import '../styles/cards.css';
 import { text } from '../text/en';
 
 const t = text.home;
+const help = text.budgetTool.help;
 const tools = groupTools().flatMap((group) => group.tools);
 ---
 
 <Base title={t.title} description={t.description}>
   <h1>{t.heading}</h1>
   <p>{t.intro}</p>
+  {/* Always shown, with or without JavaScript, so help is reachable without answering anything. */}
+  <p class="help-line">
+    <strong>{t.helpLead}</strong> {t.helpBeforeLink}<a href={help.linkUrl}>{help.linkText}</a>{help.after}
+  </p>
   <Quiz />
   <h2>{t.toolsHeading}</h2>
   <ul class="tool-list">
@@ -28,3 +33,13 @@ const tools = groupTools().flatMap((group) => group.tools);
   </ul>
   <p><a href="/tools/">{t.allToolsLink}</a></p>
 </Base>
+
+<style>
+  .help-line {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+</style>

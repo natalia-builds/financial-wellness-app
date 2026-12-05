@@ -21,14 +21,21 @@ export const text = {
     description: 'Free, plain-language tools for understanding money.',
     heading: 'Understand your money, one step at a time',
     intro: 'Free, plain-language tools with no ads and no sign-up.',
-    toolsHeading: 'Tools',
+    // The 2-1-1 line under the intro. The link and the words after it are the budget tool's, in budgetTool.help.
+    helpLead: 'Need help with rent, food or bills today?',
+    helpBeforeLink: 'Dial 2-1-1 or visit ',
+    toolsHeading: 'Know what you\'re looking for?',
     allToolsLink: 'See all tools',
   },
   // The home page quiz. The questions and answers come from docs/decisions/home-page-quiz.md,
   // and each answer is named by its id in src/lib/quiz.ts.
   quiz: {
-    heading: 'A quick money check-up',
-    intro: 'Answer as many questions as you like to see some places to start. This is a rough guide, not a measurement, and your answers never leave this page.',
+    heading: 'Not sure where to start?',
+    // Counts the urgent needs question and the six scored ones.
+    intro: 'Answer seven short questions for a rough idea of where you might start. It\'s a guide, not a measurement. Skip any you like. Your answers never leave this page.',
+    startButton: 'Start the questions',
+    // The same button's label while the quiz is open, because pressing it then closes the quiz.
+    hideButton: 'Hide the questions',
     needsJavaScript: 'This quiz needs JavaScript. Please turn it on in your browser, or pick a tool below.',
     preferNot: 'Prefer not to say',
     urgent: {

@@ -35,9 +35,18 @@ What the home page quiz is for, what it asks, how answers are scored, and where 
 4. **Keep the current rule:** every tool stays one click away, but the first suggestion can feel out of touch.
 5. **The basics shows only its own tools, budget first (chosen):** the simplest rule to explain and review, and no savings goal tool for someone who can't cover this month.
 
+**How the home page is laid out** (added 2026-12-05, [Issue #92](https://github.com/natalia-builds/financial-wellness-app/issues/92)). With the quiz fully open above the tool cards, the page is very long on a phone and the tools sit far down. Four layouts were compared in mockups, at phone width in light and dark mode:
+
+1. **The quiz fully open on top:** the quiz is hard to miss, but the page is too long.
+2. **Two doors:** a closed "Not sure where to start?" panel, then the tools. Short, but with no standing 2-1-1 line.
+3. **Tools first, with the check closed below:** the tools come soonest, but the quiz is easy to miss.
+4. **A 2-1-1 line, then the two doors (chosen):** the page stays short, the tools are one scroll away, the quiz is something people choose to open, and someone in crisis can find 2-1-1 without answering any questions.
+
 ## Decision
 
 The home page has two parts: a short quiz, and a way to go straight to the tools page. The quiz gives a rough picture of the person's financial health and suggests where they might start. It never shows a tier, a score, or a label, and every tool stays one click away. Every question has a "Prefer not to say" choice.
+
+**The home page** shows, in order: the heading and intro, a 2-1-1 line, a "Not sure where to start?" panel with the quiz closed behind a "Start the questions" button, and the tool cards. The 2-1-1 line is always shown above the quiz, so help is reachable without answering anything. Whether the quiz was open isn't remembered.
 
 **Part 1, urgent needs (not scored).** One question: "Is any of these happening now?" with any of: worry about losing housing in the next month; running out of food, or worry about it, without money to get more; a gas, electric, or water shutoff or shutoff notice; or none of these. The topics follow common clinical screeners for food, housing, and utilities ([Hunger Vital Sign](https://odphp.health.gov/foodismedicine/research-and-measurement/screeners-fim-eligibility), [CMS screening tool](https://cms.gov/priorities/innovation/media/document/ahcm-screeningtool-companion)), without copying their wording.
 

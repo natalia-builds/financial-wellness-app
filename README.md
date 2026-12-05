@@ -39,7 +39,8 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 
 ## What it does today
 
-- **A quick money check-up on the home page:** seven optional questions that suggest a tool to try first, without showing a score or level. An urgent need with housing, food, or utilities puts 2-1-1 at the top. The answers never leave the page and nothing is saved.
+- **A short quiz on the home page, under "Not sure where to start?":** seven optional questions, opened with a button, that suggest a tool to try first, without showing a score or level. An urgent need with housing, food, or utilities puts 2-1-1 at the top. The answers never leave the page and nothing is saved.
+- **Help without answering anything:** a line at the top of the home page points to 2-1-1 for help with rent, food, or bills.
 - **How a credit score affects what you pay:** see what the same car loan costs at different credit scores, using published average rates.
 - **Where your money goes each month:** a budget that shows what comes in, what goes out, and what's left, using your own numbers. When costs are higher than income, it says so plainly and points to 2-1-1 for local help.
 - **Paying down debt or building savings:** see what happens when extra money goes toward debt, savings, or both. The tool shows the results and leaves the choice to the person.
@@ -65,7 +66,7 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 Live progress for each stage is on the [milestones page](https://github.com/natalia-builds/financial-wellness-app/milestones).
 
 1. **Launch checks:** screen reader testing, a full accessibility review, real-device testing, and a qualified review of the wording ([#16](https://github.com/natalia-builds/financial-wellness-app/issues/16)). Then share with a small group and gather feedback.
-2. **A short financial health quiz and a two-part home page.** The quiz is built: it suggests where to start without showing a score or level, and points to 2-1-1 first when something is urgent ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)). The new home page layout is next ([#92](https://github.com/natalia-builds/financial-wellness-app/issues/92)).
+2. **A short financial health quiz and a two-part home page.** The quiz is built: it suggests where to start without showing a score or level, and points to 2-1-1 first when something is urgent ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)). The home page now shows a 2-1-1 line, then the quiz behind a button, then the tools ([#92](https://github.com/natalia-builds/financial-wellness-app/issues/92)).
 3. **First retirement tool** ([#20](https://github.com/natalia-builds/financial-wellness-app/issues/20) or [#21](https://github.com/natalia-builds/financial-wellness-app/issues/21)), after the wording review.
 4. **Phase 2: connecting people in crisis to programs in Multnomah County.** It starts with research into whether public data sources exist and where program data would come from ([#59](https://github.com/natalia-builds/financial-wellness-app/issues/59), [#3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), then a guided resource finder. It needs no accounts.
 5. **Phase 3: accounts, only if they're needed.** First a decision on whether the project needs accounts at all, weighing the privacy cost ([#61](https://github.com/natalia-builds/financial-wellness-app/issues/61)). Only if the answer is yes would a database and sign-in follow. Nothing here is decided, and the no-accounts promise above holds today.
@@ -93,7 +94,7 @@ Open the [live site](https://financial-wellness-app.pages.dev). There is nothing
 
 ### First steps
 
-1. **Pick a tool** from the home page, or open the tools page for the full list. Not sure which? Answer the quick money check-up on the home page.
+1. **Pick a tool** from the home page, or open the tools page for the full list. Not sure which? On the home page, under "Not sure where to start?", press "Start the questions".
 2. **Read the short lesson** above the tool. It explains the idea before you try it with your own numbers.
 3. **Enter your own numbers.** Nothing you type is sent anywhere.
 4. **Optional, in the budget tool:** tick **Remember my numbers on this device** to keep them for next time. Untick the box to erase them.

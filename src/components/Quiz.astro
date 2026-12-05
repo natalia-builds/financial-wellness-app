@@ -1,6 +1,6 @@
 ---
-// The home page quiz: the form and its results. The questions, scoring, and
-// routing live in src/lib/quiz.ts, and the wording in src/text/en.ts.
+// The home page quiz: the panel that opens it, the form, and its results. The
+// questions, scoring, and routing live in src/lib/quiz.ts, and the wording in src/text/en.ts.
 // Nothing is saved or sent: answers are gone when the page closes. The only
 // counts are "used/quiz" and the "Was this helpful?" answer.
 // The result never includes a score or a group, so neither can show on the page.
@@ -36,67 +36,78 @@ const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((id) => {
 
 <section class="quiz" aria-labelledby="quiz-heading">
   <h2 id="quiz-heading">{t.heading}</h2>
-  <p>{t.intro}</p>
-  <noscript><p>{t.needsJavaScript}</p></noscript>
+  <noscript><p class="needs-javascript">{t.needsJavaScript}</p></noscript>
 
-  {/* Hidden until the script runs. Without it, sending the form would reload the page
-      with the answers in the address, which would send them to the server. */}
-  <form id="quiz-form" autocomplete="off" hidden>
-    <Fieldset name="urgent" legend={t.urgent.question} variant="minimal" class="field-panel" aria-describedby="urgent-hint">
-      <p id="urgent-hint" class="note">{t.urgent.hint}</p>
-      {urgent.map((answer) => <Checkbox id={`quiz-urgent-${answer.id}`} name="urgent" value={answer.id} label={answer.label} />)}
-    </Fieldset>
-    {
-      questions.map((question) => (
-        <Fieldset name={question.id} legend={question.question} variant="minimal" class="field-panel">
-          {question.answers.map((answer) => (
-            <Radio id={`quiz-${question.id}-${answer.id}`} name={question.id} value={answer.id} label={answer.label} />
-          ))}
-        </Fieldset>
-      ))
-    }
-    <div class="submit">
-      <Button htmlType="submit">{t.button}</Button>
-    </div>
-  </form>
-
-  {/* Focus moves to the heading when results appear, so they aren't also a live region:
-      that would read them twice. */}
-  <div id="quiz-results" hidden>
-    <h2 id="quiz-results-heading" tabindex="-1">{t.resultsHeading}</h2>
-    <p id="quiz-help-first" class="help" hidden>
-      {t.helpFirst}<a href={help.linkUrl}>{help.linkText}</a>{t.helpAfter}
-    </p>
-    <div id="quiz-first" hidden>
-      <h3>{t.firstHeading}</h3>
-      <ul class="tool-list"></ul>
-    </div>
-    <p id="quiz-help-beside" class="help" hidden>
-      {t.helpBeside}<a href={help.linkUrl}>{help.linkText}</a>{t.helpAfter}
-    </p>
-    <p id="quiz-too-few" hidden>{t.tooFew}</p>
-    <div id="quiz-others" hidden>
-      <h3 data-suggested={t.othersHeading} data-all={t.allHeading}></h3>
-      <ul class="tool-list"></ul>
-    </div>
-    <p><a href="/tools/">{t.allToolsLink}</a></p>
+  {/* Hidden until the script runs, so the panel doesn't offer a quiz that can't work.
+      The wrapper is hidden, not the button, because the library's button styles
+      would override the hidden attribute. */}
+  <div id="quiz-opener" data-start-label={t.startButton} data-hide-label={t.hideButton} hidden>
+    <p>{t.intro}</p>
+    <Button id="quiz-start" htmlType="button" aria-expanded="false" aria-controls="quiz-body">{t.startButton}</Button>
   </div>
 
-  {/* The cards for the results, drawn ahead of time. The script copies the ones it needs. */}
-  {
-    tools.map((tool) => (
-      <template data-tool-card={tool.key}>
-        <li>
-          <Card title={text.toolList[tool.key].title} url={tool.url} img={tool.icon} width={44} height={44} headingLevel="h4">
-            {text.toolList[tool.key].summary}
-          </Card>
-        </li>
-      </template>
-    ))
-  }
+  {/* Closed until the button is pressed, and never saved as open. Without JavaScript it
+      stays closed: sending the form would reload the page with the answers in the
+      address, which would send them to the server. */}
+  <div id="quiz-body" hidden>
+    <form id="quiz-form" autocomplete="off">
+      {/* tabindex lets the script move focus here when the quiz opens. */}
+      <Fieldset name="urgent" legend={t.urgent.question} variant="minimal" class="field-panel" aria-describedby="urgent-hint" tabindex="-1">
+        <p id="urgent-hint" class="note">{t.urgent.hint}</p>
+        {urgent.map((answer) => <Checkbox id={`quiz-urgent-${answer.id}`} name="urgent" value={answer.id} label={answer.label} />)}
+      </Fieldset>
+      {
+        questions.map((question) => (
+          <Fieldset name={question.id} legend={question.question} variant="minimal" class="field-panel">
+            {question.answers.map((answer) => (
+              <Radio id={`quiz-${question.id}-${answer.id}`} name={question.id} value={answer.id} label={answer.label} />
+            ))}
+          </Fieldset>
+        ))
+      }
+      <div class="submit">
+        <Button htmlType="submit">{t.button}</Button>
+      </div>
+    </form>
 
-  <div id="quiz-feedback" hidden>
-    <Feedback tool={QUIZ_KEY} helpfulOnly note={text.feedback.quizNote} />
+    {/* Focus moves to the heading when results appear, so they aren't also a live region:
+        that would read them twice. */}
+    <div id="quiz-results" hidden>
+      <h2 id="quiz-results-heading" tabindex="-1">{t.resultsHeading}</h2>
+      <p id="quiz-help-first" class="help" hidden>
+        {t.helpFirst}<a href={help.linkUrl}>{help.linkText}</a>{t.helpAfter}
+      </p>
+      <div id="quiz-first" hidden>
+        <h3>{t.firstHeading}</h3>
+        <ul class="tool-list"></ul>
+      </div>
+      <p id="quiz-help-beside" class="help" hidden>
+        {t.helpBeside}<a href={help.linkUrl}>{help.linkText}</a>{t.helpAfter}
+      </p>
+      <p id="quiz-too-few" hidden>{t.tooFew}</p>
+      <div id="quiz-others" hidden>
+        <h3 data-suggested={t.othersHeading} data-all={t.allHeading}></h3>
+        <ul class="tool-list"></ul>
+      </div>
+      <p><a href="/tools/">{t.allToolsLink}</a></p>
+    </div>
+
+    {/* The cards for the results, drawn ahead of time. The script copies the ones it needs. */}
+    {
+      tools.map((tool) => (
+        <template data-tool-card={tool.key}>
+          <li>
+            <Card title={text.toolList[tool.key].title} url={tool.url} img={tool.icon} width={44} height={44} headingLevel="h4">
+              {text.toolList[tool.key].summary}
+            </Card>
+          </li>
+        </template>
+      ))
+    }
+
+    <div id="quiz-feedback" hidden>
+      <Feedback tool={QUIZ_KEY} helpfulOnly note={text.feedback.quizNote} />
+    </div>
   </div>
 </section>
 
@@ -108,6 +119,9 @@ const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((id) => {
 
   const find = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
+  const opener = find('#quiz-opener');
+  const startButton = find<HTMLButtonElement>('#quiz-start');
+  const body = find('#quiz-body');
   const form = find<HTMLFormElement>('#quiz-form');
   const results = find('#quiz-results');
   const resultsHeading = find('#quiz-results-heading');
@@ -169,12 +183,56 @@ const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((id) => {
     reportUsed();
   });
 
-  form.hidden = false;
+  // Opens and closes the quiz in place. Answers and results stay while the page is open.
+  startButton.addEventListener('click', () => {
+    const opening = body.hidden;
+    body.hidden = !opening;
+    startButton.setAttribute('aria-expanded', String(opening));
+    // The label says what the button will do next. aria-expanded tells screen readers it's open.
+    startButton.textContent = (opening ? opener.dataset.hideLabel : opener.dataset.startLabel)!;
+    if (opening) form.querySelector('fieldset')!.focus();
+  });
+
+  opener.hidden = false;
 </script>
 
 <style>
+  /* Tinted like the lessons. */
   .quiz {
-    margin-bottom: 2rem;
+    margin: 1rem 0 2rem;
+    padding: 1rem;
+    background: var(--highlight);
+    border-radius: 8px;
+  }
+
+  #quiz-heading {
+    margin-top: 0;
+  }
+
+  #quiz-opener > p {
+    margin-top: 0;
+  }
+
+  /* The last thing in the panel without JavaScript, so no extra gap under it. */
+  .needs-javascript {
+    margin: 0;
+  }
+
+  #quiz-body {
+    margin-top: 1rem;
+  }
+
+  /* High contrast mode drops the tint, so outline the panel instead. */
+  @media (forced-colors: active) {
+    .quiz {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* The library lays a fieldset out as a grid. A legend can't float inside a grid, so Safari
+     draws it straddling the panel's top edge. A plain block lets the shared panel styles work. */
+  .quiz :global(.field-panel) {
+    display: block;
   }
 
   /* The library wraps a fieldset's content, so the shared hint spacing can't reach this one. */
