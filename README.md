@@ -57,14 +57,14 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 - **Dignity in the details.** The site uses plain language and avoids industry labels like "subprime." Tool groups are named by topic, never by the person's level. Example amounts are left out of the budget because they can feel presumptuous.
 - **Accessibility and sourced numbers are requirements, not extras.** Every page aims to meet WCAG 2.2 Level AA. Every rate comes from a named public source (Experian, the Federal Reserve, the FDIC) with a date. A monthly check proposes updates, and a person reviews each one.
 
-**Deliberately not built:** accounts, ads or any revenue model, tracking of individuals, product recommendations, and target percentages. A home page quiz is also on hold until there are about five or six tools for it to suggest. The site is English only for now.
+**Deliberately not built:** accounts, ads or any revenue model, tracking of individuals, product recommendations, and target percentages. The site is English only for now.
 
 ## Roadmap
 
 Live progress for each stage is on the [milestones page](https://github.com/natalia-builds/financial-wellness-app/milestones).
 
 1. **Launch checks:** screen reader testing, a full accessibility review, real-device testing, and a qualified review of the wording ([#16](https://github.com/natalia-builds/financial-wellness-app/issues/16)). Then share with a small group and gather feedback.
-2. **Quiz and a two-part home page** that suggest tools without steering ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)).
+2. **A short financial health quiz and a two-part home page.** The quiz suggests where to start without showing a score or level, and points to 2-1-1 first when something is urgent ([#36](https://github.com/natalia-builds/financial-wellness-app/issues/36)).
 3. **First retirement tool** ([#20](https://github.com/natalia-builds/financial-wellness-app/issues/20) or [#21](https://github.com/natalia-builds/financial-wellness-app/issues/21)), after the wording review.
 4. **Phase 2: connecting people in crisis to programs in Multnomah County.** It starts with research into whether public data sources exist and where program data would come from ([#59](https://github.com/natalia-builds/financial-wellness-app/issues/59), [#3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), then a guided resource finder. It needs no accounts.
 5. **Phase 3: accounts, only if they're needed.** First a decision on whether the project needs accounts at all, weighing the privacy cost ([#61](https://github.com/natalia-builds/financial-wellness-app/issues/61)). Only if the answer is yes would a database and sign-in follow. Nothing here is decided, and the no-accounts promise above holds today.

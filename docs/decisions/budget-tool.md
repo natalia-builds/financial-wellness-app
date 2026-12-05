@@ -27,5 +27,5 @@ The budget tool shows only the person's own numbers and their shares of income, 
 
 ## Consequences
 
-- The [home page quiz](home-page-quiz.md) decision still names 211info until Tier 1 exists, so reconcile the two when the quiz is built.
+- The [home page quiz](home-page-quiz.md) also points to 2-1-1 and 211.org, reconciled on 2026-12-05. It first named 211info.
 - Saving numbers on the device is a separate, opt-in change, now built and described under [Saved preferences](saved-preferences.md) ([Issue #47](https://github.com/natalia-builds/financial-wellness-app/issues/47)), because it changes the privacy promise.

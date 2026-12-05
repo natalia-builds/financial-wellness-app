@@ -80,7 +80,7 @@ Each decision has its own record in [docs/decisions](decisions/README.md), with 
 - **Tools page:** A tools page lists the tools as cards in groups from simplest to most advanced, named by topic and never by the person's level. ([record](decisions/tools-page.md))
 - **Lessons:** A lesson is 2 to 3 plain-language paragraphs shown above a tool, open by default and collapsible. ([record](decisions/lessons.md))
 - **Saved preferences:** Settings such as a collapsed lesson stay in the browser's local storage, and the budget's numbers are kept there only if the person ticks a box. ([record](decisions/saved-preferences.md))
-- **Home page quiz:** The home page will have a short quiz that suggests tools that may help, and a way to go straight to the tools page. ([record](decisions/home-page-quiz.md))
+- **Home page quiz:** The home page will have a short quiz that gives a rough picture of a person's financial health and suggests where to start, without showing a tier or score, plus a way to go straight to the tools page. Urgent needs put 2-1-1 first. ([record](decisions/home-page-quiz.md))
 - **Hosting:** The site is built with Astro and hosted on Cloudflare Pages, which publishes `main` automatically. ([record](decisions/hosting.md))
 - **Rate upkeep:** A monthly routine checks published rates against their sources and proposes changes in a pull request, and a person reviews and merges every update. ([record](decisions/rate-upkeep.md))
 - **Roadmap tracking:** Each roadmap stage is a GitHub milestone, and every piece of work is an Issue assigned to one. ([record](decisions/roadmap-tracking.md))
@@ -123,7 +123,7 @@ Work moves through these milestones in order, except where a milestone waits on 
 1. **Foundation:** lessons on the tools and a tools page, so the page structure is settled first.
 2. **Ready to share:** the launch checks on the settled layout and the Phase 1 success measures. Then share with a small group and ask for feedback.
 3. **Core of Tier 2:** a budget tool and a savings goal tool, each with a lesson.
-4. **Quiz and new home page:** add the quiz and split the home page in two, once there are enough tools to suggest.
+4. **Quiz and new home page:** add a short financial health quiz that suggests where to start, and split the home page in two. It doesn't wait for more tools, because it points people to a starting place, not a pick from a list.
 5. **Start of Tier 3:** add one retirement tool, after the qualified wording review confirms the Tier 3 boundary holds. These carry the most risk of reading like advice, so they come last.
 
 ### Phase 2: connect to resources (planned)
