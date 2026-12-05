@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { AREA_TOOL, CUTOFFS, QUESTIONS, quizResult } from './quiz';
+import { AREA_SECOND_TOOL, AREA_TOOL, CUTOFFS, GROUP_TOOLS, QUESTIONS, quizResult, quizView, URGENT_NEEDS } from './quiz';
 import type { QuizAnswers, UrgentAnswer } from './quiz';
+import { text } from '../text/en';
 import { TOOLS } from './tools';
 
 type Scored = NonNullable<QuizAnswers['scored']>;
@@ -48,7 +49,8 @@ describe('the points table', () => {
 
   it('only sends people to tools that exist', () => {
     const keys = TOOLS.map((tool) => tool.key);
-    for (const key of Object.values(AREA_TOOL)) expect(keys).toContain(key);
+    const used = [...Object.values(AREA_TOOL), ...Object.values(AREA_SECOND_TOOL), ...Object.values(GROUP_TOOLS).flat()];
+    for (const key of used) expect(keys).toContain(key);
   });
 });
 
@@ -59,6 +61,7 @@ describe('score and starting group', () => {
       score: 100,
       startingGroup: 'planning-ahead',
       firstTool: 'savings-goal',
+      secondTool: null,
       help: 'none',
     });
   });
@@ -69,6 +72,7 @@ describe('score and starting group', () => {
       score: 0,
       startingGroup: 'basics',
       firstTool: 'budget',
+      secondTool: null,
       help: 'beside',
     });
   });
@@ -154,7 +158,7 @@ describe('skipped questions', () => {
   const three: Scored = { 'in-and-out': 'about-the-same', 'bills-on-time': 'most', debt: 'hard-to-keep-up' };
 
   it('suggests nothing with 3 answers', () => {
-    expect(quizResult({ scored: three })).toEqual({ score: 50, startingGroup: null, firstTool: null, help: 'none' });
+    expect(quizResult({ scored: three })).toEqual({ score: 50, startingGroup: null, firstTool: null, secondTool: null, help: 'none' });
   });
 
   it('suggests a start with 4 answers', () => {
@@ -163,6 +167,7 @@ describe('skipped questions', () => {
       score: 50,
       startingGroup: 'building-habits',
       firstTool: 'debt',
+      secondTool: 'credit',
       help: 'none',
     });
   });
@@ -172,7 +177,7 @@ describe('skipped questions', () => {
   });
 
   it('gives no score or suggestion when everything is skipped', () => {
-    const nothing = { score: null, startingGroup: null, firstTool: null, help: 'none' };
+    const nothing = { score: null, startingGroup: null, firstTool: null, secondTool: null, help: 'none' };
     expect(quizResult({})).toEqual(nothing);
     expect(quizResult({ urgent: ['prefer-not'], scored: SKIPPED })).toEqual(nothing);
   });
@@ -183,6 +188,7 @@ describe('skipped questions', () => {
       score: 25,
       startingGroup: null,
       firstTool: null,
+      secondTool: null,
       help: 'beside',
     });
   });
@@ -224,7 +230,7 @@ describe('first tool', () => {
   it('leads with the planning-ahead tool when every answer gets full points, even with some skipped', () => {
     // 4 answers, each 4 of 4: 16 of 16 = 100. Plan skipped, Spend, Save and Borrow at 100%.
     const scored: Scored = { ...TOP, 'savings-cover': 'prefer-not', 'long-term-goal': 'prefer-not' };
-    expect(quizResult({ scored })).toEqual({ score: 100, startingGroup: 'planning-ahead', firstTool: 'savings-goal', help: 'none' });
+    expect(quizResult({ scored })).toEqual({ score: 100, startingGroup: 'planning-ahead', firstTool: 'savings-goal', secondTool: null, help: 'none' });
   });
 
   it('still follows the weakest area when one is just below full points', () => {
@@ -289,5 +295,83 @@ describe('unknown answers', () => {
     expect(() => quizResult({ scored: { debt: 'lots' as 'no-debt' } })).toThrow(RangeError);
     expect(() => quizResult({ scored: { debt: 'toString' as 'no-debt' } })).toThrow(RangeError);
     expect(() => quizResult({ urgent: ['houseing' as 'housing'] })).toThrow(RangeError);
+  });
+});
+
+// The same five cases as Issue #90's "Done when", checked as what the page shows.
+describe('what the page shows', () => {
+  const everyTool = ['credit', 'budget', 'debt', 'savings-goal'];
+
+  it('shows the savings goal tool alone for all top answers, with no 2-1-1', () => {
+    expect(quizView({ scored: TOP })).toEqual({ help: 'none', first: 'savings-goal', others: [] });
+  });
+
+  it('shows the budget, then debt, for all bottom answers, with 2-1-1 beside', () => {
+    // Spend wins the tie and has no second tool. The basics are budget and debt.
+    expect(quizView({ scored: BOTTOM })).toEqual({ help: 'beside', first: 'budget', others: ['debt'] });
+  });
+
+  it('puts 2-1-1 first for an urgent need, with the tools still listed', () => {
+    expect(quizView({ urgent: ['food'], scored: TOP })).toEqual({ help: 'first', first: 'savings-goal', others: [] });
+  });
+
+  it('shows the $400 example: savings goal, then debt, with 2-1-1 beside', () => {
+    // Save is first, its second tool is debt, and building habits adds nothing new.
+    const scored: Scored = {
+      'in-and-out': 'about-the-same',
+      'bills-on-time': 'most',
+      'surprise-expense': 'could-not-cover',
+      'savings-cover': '1-to-2-months',
+      debt: 'hard-to-keep-up',
+      'long-term-goal': 'now-and-then',
+    };
+    expect(quizView({ urgent: ['none'], scored })).toEqual({ help: 'beside', first: 'savings-goal', others: ['debt'] });
+  });
+
+  it('lists every tool with fewer than 4 answers, keeping the 2-1-1 level', () => {
+    expect(quizView({})).toEqual({ help: 'none', first: null, others: everyTool });
+    expect(quizView({ scored: { 'surprise-expense': 'could-not-cover' } })).toEqual({ help: 'beside', first: null, others: everyTool });
+    expect(quizView({ urgent: ['housing'] })).toEqual({ help: 'first', first: null, others: everyTool });
+  });
+
+  it('adds the credit score tool after debt when Borrow is weakest', () => {
+    // Borrow 3 of 4. 23 of 24 is planning ahead.
+    expect(quizView({ scored: { ...TOP, debt: 'manageable' } })).toEqual({ help: 'none', first: 'debt', others: ['credit', 'savings-goal'] });
+  });
+
+  it('adds debt after the savings goal tool when Save is weakest', () => {
+    expect(quizView({ scored: { ...TOP, 'savings-cover': 'none' } })).toEqual({ help: 'none', first: 'savings-goal', others: ['debt'] });
+  });
+
+  it('adds no second tool when Plan is weakest', () => {
+    expect(quizView({ scored: { ...TOP, 'long-term-goal': 'not-now' } })).toEqual({ help: 'none', first: 'savings-goal', others: [] });
+  });
+
+  it('falls back to 2-1-1 first and every tool when an answer is unknown', () => {
+    const fallback = { help: 'first', first: null, others: everyTool };
+    expect(quizView({ scored: { ...TOP, debt: 'lots' as 'no-debt' } })).toEqual(fallback);
+    // A real urgent need beside a mistake still gets help first.
+    expect(quizView({ urgent: ['food', 'houseing' as 'housing'] })).toEqual(fallback);
+  });
+
+  it('never carries a score or a group', () => {
+    for (const scored of [TOP, BOTTOM, SKIPPED]) {
+      expect(Object.keys(quizView({ scored })).sort()).toEqual(['first', 'help', 'others']);
+    }
+  });
+});
+
+describe('quiz wording', () => {
+  it('has wording for every question and every answer, and no others', () => {
+    for (const [id, { points }] of Object.entries(QUESTIONS)) {
+      const wording = text.quiz.questions[id as keyof typeof QUESTIONS];
+      expect(Object.keys(wording.answers)).toEqual(Object.keys(points));
+    }
+    expect(Object.keys(text.quiz.questions)).toEqual(Object.keys(QUESTIONS));
+    expect(Object.keys(text.quiz.urgent.answers)).toEqual([...URGENT_NEEDS, 'none']);
+  });
+
+  it('never mentions a tier, score, or level', () => {
+    expect(JSON.stringify(text.quiz)).not.toMatch(/\b(tiers?|scores?|scored|levels?)\b/i);
   });
 });

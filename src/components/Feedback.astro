@@ -1,19 +1,22 @@
 ---
-// The two anonymous questions under a tool's results. Pass the tool's `key`
-// from src/lib/tools.ts. Each answer is counted as a total, once per page view,
+// The anonymous questions under a tool's results. Pass the tool's `key`
+// from src/lib/tools.ts, or the quiz's name. Add `helpfulOnly` to leave out the
+// goal question, and `note` to replace the line below the questions. Each answer is counted as a total, once per page view,
 // and the thank-you appears whether or not counting works (see src/lib/count.ts).
 import { Button } from 'accessible-astro-components';
-import type { ToolKey } from '../lib/count';
+import type { CountedKey } from '../lib/count';
 import { text } from '../text/en';
 
 interface Props {
-  tool: ToolKey;
+  tool: CountedKey;
+  helpfulOnly?: boolean;
+  note?: string;
 }
 
-const { tool } = Astro.props;
+const { tool, helpfulOnly = false, note } = Astro.props;
 const t = text.feedback;
 
-const questions = [
+const allQuestions = [
   {
     id: 'helpful',
     question: t.helpful.question,
@@ -32,6 +35,7 @@ const questions = [
     ],
   },
 ];
+const questions = helpfulOnly ? allQuestions.filter((question) => question.id === 'helpful') : allQuestions;
 ---
 
 {/* Hidden until the script runs: without JavaScript the buttons would do nothing. */}
@@ -65,15 +69,15 @@ const questions = [
       </fieldset>
     ))
   }
-  <p class="note">{t.note}</p>
+  <p class="note">{note ?? t.note}</p>
 </section>
 
 <script>
   import { feedbackEvent, QUESTIONS, sendEvent } from '../lib/count';
-  import type { Question, ToolKey } from '../lib/count';
+  import type { CountedKey, Question } from '../lib/count';
 
   document.querySelectorAll<HTMLElement>('.feedback').forEach((section) => {
-    const tool = section.dataset.tool as ToolKey;
+    const tool = section.dataset.tool as CountedKey;
     section.hidden = false;
 
     section.querySelectorAll<HTMLElement>('.question').forEach((question) => {

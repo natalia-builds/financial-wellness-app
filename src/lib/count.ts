@@ -7,6 +7,11 @@ import type { Tool } from './tools';
 
 export type ToolKey = Tool['key'];
 
+// The home page quiz counts like a tool, under this name. It isn't in the tools list.
+export const QUIZ_KEY = 'quiz';
+
+export type CountedKey = ToolKey | typeof QUIZ_KEY;
+
 // Each question and the answers its buttons can send. Answers are fixed words
 // from buttons, never typed text.
 export const QUESTIONS = {
@@ -19,11 +24,11 @@ export type Answer<Q extends Question> = (typeof QUESTIONS)[Q][number];
 
 // Event names are paths like `helpful/credit/yes`. GoatCounter doesn't allow a
 // leading slash. The tool's key comes from src/lib/tools.ts, so a new tool needs no new code here.
-export function feedbackEvent<Q extends Question>(question: Q, tool: ToolKey, answer: Answer<Q>): string {
+export function feedbackEvent<Q extends Question>(question: Q, tool: CountedKey, answer: Answer<Q>): string {
   return `${question}/${tool}/${answer}`;
 }
 
-export function usedEvent(tool: ToolKey): string {
+export function usedEvent(tool: CountedKey): string {
   return `used/${tool}`;
 }
 
@@ -84,9 +89,9 @@ export function sendEvent(name: string, win: CounterWindow = window): boolean {
 }
 
 // "Calculator used": one event per page view, sent the first time something in
-// the calculator changes. It carries no values. If the event couldn't be sent
+// the calculator changes, or for the quiz, the first time results are shown. It carries no values. If the event couldn't be sent
 // (for example, the script hadn't loaded yet), the next change tries again.
-export function createUsedReporter(tool: ToolKey, send: (name: string) => boolean = sendEvent): () => void {
+export function createUsedReporter(tool: CountedKey, send: (name: string) => boolean = sendEvent): () => void {
   let sent = false;
   return () => {
     if (sent) return;
