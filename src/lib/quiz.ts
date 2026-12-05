@@ -9,6 +9,7 @@ import type { Tool } from './tools';
 type ToolKey = Tool['key'];
 
 // In tie order: when two areas are equally low, the one listed first wins.
+// The weakest area decides the first tool in building habits and planning ahead only.
 export const AREAS = ['spend', 'save', 'borrow', 'plan'] as const;
 
 export type Area = (typeof AREAS)[number];
@@ -25,6 +26,9 @@ export const AREA_SECOND_TOOL: Partial<Record<Area, ToolKey>> = {
   save: 'debt',
   borrow: 'credit',
 };
+
+// The basics group always leads with this tool, whatever the weakest area is.
+export const BASICS_TOOL: ToolKey = 'budget';
 
 // When no answered area is below full points, there is no weakest area to point at.
 // The score is then 100, so the person is in planning ahead, and this tool leads.
@@ -107,7 +111,7 @@ export interface QuizResult {
   score: number | null; // 0 to 100, not rounded. null when nothing was scored.
   startingGroup: StartingGroup | null; // null means "show all tools".
   firstTool: ToolKey | null; // null means "show all tools".
-  secondTool: ToolKey | null; // null when the record names no second tool.
+  secondTool: ToolKey | null; // null in the basics, and when the record names no second tool.
   help: HelpLevel;
 }
 
@@ -182,12 +186,23 @@ export function quizResult({ urgent = [], scored = {} }: QuizAnswers): QuizResul
     scored['in-and-out'] === 'more-goes-out' ||
     scored['surprise-expense'] === 'could-not-cover';
 
+  const startingGroup = enough ? groupFor(score) : null;
+  let firstTool: ToolKey | null = null;
+  let secondTool: ToolKey | null = null;
+  if (startingGroup === 'basics') {
+    // The weakest area doesn't decide here. quizView adds the group's other tool, debt or savings.
+    firstTool = BASICS_TOOL;
+  } else if (startingGroup !== null && lowest !== null) {
+    // At full points there is no weakest area to point at, and so no second tool.
+    firstTool = lowestShare < 1 ? AREA_TOOL[lowest] : PLANNING_AHEAD_TOOL;
+    secondTool = lowestShare < 1 ? (AREA_SECOND_TOOL[lowest] ?? null) : null;
+  }
+
   return {
     score,
-    startingGroup: enough ? groupFor(score) : null,
-    firstTool: !enough || lowest === null ? null : lowestShare < 1 ? AREA_TOOL[lowest] : PLANNING_AHEAD_TOOL,
-    // Only a weakest area has a second tool. At full points there is none.
-    secondTool: !enough || lowest === null || lowestShare === 1 ? null : (AREA_SECOND_TOOL[lowest] ?? null),
+    startingGroup,
+    firstTool,
+    secondTool,
     help: hasUrgentNeed(urgent) ? 'first' : warning ? 'beside' : 'none',
   };
 }
