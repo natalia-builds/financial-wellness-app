@@ -28,7 +28,7 @@ export const text = {
   // and each answer is named by its id in src/lib/quiz.ts.
   quiz: {
     heading: 'A quick money check-up',
-    intro: 'Answer what you like to see some places to start. This is a rough guide, not a measurement, and your answers never leave this page.',
+    intro: 'Answer as many questions as you like to see some places to start. This is a rough guide, not a measurement, and your answers never leave this page.',
     needsJavaScript: 'This quiz needs JavaScript. Please turn it on in your browser, or pick a tool below.',
     preferNot: 'Prefer not to say',
     urgent: {
