@@ -18,5 +18,5 @@ The [Tier 3 boundary](tier-3-boundary.md) also applies to Tier 2. Tools show wha
 
 ## Consequences
 
-- The [home page quiz](home-page-quiz.md) follows this decision: results say "Tools that may help", never "You should", and nothing is gated behind the quiz. (Recorded in [Issue #36](https://github.com/natalia-builds/financial-wellness-app/issues/36).)
+- The [home page quiz](home-page-quiz.md) follows this decision: results suggest where a person might start, never "You should", show no tier or score, and nothing is gated behind the quiz. (Recorded in [Issue #36](https://github.com/natalia-builds/financial-wellness-app/issues/36).)
 - The entry was first named "Education-only tools", and pull request #22 renamed it to "Tools show, people choose" when the Tier 3 boundary changed.
