@@ -227,6 +227,12 @@ const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((id) => {
     }
   }
 
+  /* The library lays a fieldset out as a grid. A legend can't float inside a grid, so Safari
+     draws it straddling the panel's top edge. A plain block lets the shared panel styles work. */
+  .quiz :global(.field-panel) {
+    display: block;
+  }
+
   /* The library wraps a fieldset's content, so the shared hint spacing can't reach this one. */
   .quiz :global(.field-panel > legend:has(+ .fieldset-group > .note)) {
     margin-bottom: 0.25rem;
