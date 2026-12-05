@@ -27,6 +27,14 @@ What the home page quiz is for, what it asks, how answers are scored, and where 
 2. **Two levels (chosen):** urgent needs put 2-1-1 first, and a low score or either of two warning answers shows it beside the tools.
 3. **Combinations of warning answers:** more precise, but harder to explain and review, and one serious answer alone could be missed.
 
+**Which tools the basics group sees** (added 2026-12-05, [Issue #95](https://github.com/natalia-builds/financial-wellness-app/issues/95)). Under the weakest-area rule, someone below 40 whose weakest area is Save was shown the savings goal tool first, even with no savings, no way to cover $400, and an urgent need ticked:
+
+1. **Budget leads, weakest-area tools follow:** keeps most of the weakest-area idea, but a person in crisis still sees the savings goal tool second.
+2. **Save leads to debt or savings in the basics:** someone with no debt would see a debt tool first.
+3. **Budget leads only when an urgent need is ticked:** someone with a low score and no urgent need still sees the savings goal tool first.
+4. **Keep the current rule:** every tool stays one click away, but the first suggestion can feel out of touch.
+5. **The basics shows only its own tools, budget first (chosen):** the simplest rule to explain and review, and no savings goal tool for someone who can't cover this month.
+
 ## Decision
 
 The home page has two parts: a short quiz, and a way to go straight to the tools page. The quiz gives a rough picture of the person's financial health and suggests where they might start. It never shows a tier, a score, or a label, and every tool stays one click away. Every question has a "Prefer not to say" choice.
@@ -49,7 +57,8 @@ The home page has two parts: a short quiz, and a way to go straight to the tools
 **Where the results point.**
 
 - **Starting group:** below 40 starts with the basics (budget, and debt or savings); 40 to 79 with building habits (debt or savings, and the savings goal tool, the same as the tools page's Building habits group); 80 and above with planning ahead (the savings goal tool, and retirement once it exists).
-- **First tool:** the area with the lowest share of its possible points decides which tool is shown first. Shares are compared, not raw points, because the areas have different numbers of questions. A tie goes to the earlier area in the order Spend, Save, Borrow, Plan. When no answered area is below full points, there is no weakest area, so the planning-ahead tool leads instead (the savings goal tool today). Without this rule, a perfect score would lead with the budget through the tie order. Spend leads to the budget; Save to the savings goal tool, then debt or savings; Borrow to debt or savings, then credit score; Plan to the savings goal tool. The results show the first tool, then the second one named here for Save or Borrow, then the rest of the starting group, with no tool twice.
+- **The basics group:** below 40, the weakest area doesn't decide. The results show the budget first, then debt or savings, and suggest no other tool. The budget shows where the money goes and already points to 2-1-1 when more goes out than comes in.
+- **First tool, in building habits and planning ahead:** the area with the lowest share of its possible points decides which tool is shown first. Shares are compared, not raw points, because the areas have different numbers of questions. A tie goes to the earlier area in the order Spend, Save, Borrow, Plan. When no answered area is below full points, there is no weakest area, so the planning-ahead tool leads instead (the savings goal tool today). Without this rule, a perfect score would lead with the budget through the tie order. Spend leads to the budget; Save to the savings goal tool, then debt or savings; Borrow to debt or savings, then credit score; Plan to the savings goal tool. The results show the first tool, then the second one named here for Save or Borrow, then the rest of the starting group, with no tool twice.
 - **2-1-1 first:** any urgent need in Part 1 puts 2-1-1 and 211.org at the top of the results, with everything else below.
 - **2-1-1 beside the tools:** a score below 40, "more goes out" in the first Spend question, or "couldn't cover it" in the $400 question shows 2-1-1 alongside the suggested tools, in gentle wording like the budget tool's.
 
@@ -65,4 +74,9 @@ The home page has two parts: a short quiz, and a way to go straight to the tools
 - The cutoffs (40 and 80) come from the FinHealth Score's groups, but the questions differ, so they are untested here. The point values are the project's own. The page says the quiz is a rough guide, not a measurement, and the cutoffs should be reviewed once there is feedback.
 - Judging financial health is closer to advice than a calculator is, so the quiz wording joins the qualified wording review in [Issue #16](https://github.com/natalia-builds/financial-wellness-app/issues/16).
 - With no Tier 3 tools yet, people in the planning-ahead group see the savings goal tool. Adding a retirement tool will need one line in the routing.
+- In the basics group, the weakest area no longer changes the suggestion ([Issue #95](https://github.com/natalia-builds/financial-wellness-app/issues/95), built in [Issue #96](https://github.com/natalia-builds/financial-wellness-app/issues/96)). Worked through for three people below 40, from the earlier rule to this one:
+  - every answer at its lowest except bills "some", with an urgent food need (score about 4): 2-1-1 first, then savings goal, debt or savings, budget became 2-1-1 first, then budget, debt or savings
+  - no debt, no savings, short each month (about 29): savings goal, debt or savings, budget became budget, debt or savings
+  - debt as the main problem (about 21): debt or savings, credit score, budget became budget, debt or savings
+- The cost: people below 40 whose weakest area is Borrow no longer see the credit score tool suggested, and someone with no debt still sees "Paying down debt or building savings" second, whose savings half applies to them. Every tool stays one click away on the tools page.
 - Saving quiz answers, counting individual answers, and showing a score are out of scope.
