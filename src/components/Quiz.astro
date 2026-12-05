@@ -41,7 +41,7 @@ const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((id) => {
   {/* Hidden until the script runs, so the panel doesn't offer a quiz that can't work.
       The wrapper is hidden, not the button, because the library's button styles
       would override the hidden attribute. */}
-  <div id="quiz-opener" hidden>
+  <div id="quiz-opener" data-start-label={t.startButton} data-hide-label={t.hideButton} hidden>
     <p>{t.intro}</p>
     <Button id="quiz-start" htmlType="button" aria-expanded="false" aria-controls="quiz-body">{t.startButton}</Button>
   </div>
@@ -188,6 +188,8 @@ const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((id) => {
     const opening = body.hidden;
     body.hidden = !opening;
     startButton.setAttribute('aria-expanded', String(opening));
+    // The label says what the button will do next. aria-expanded tells screen readers it's open.
+    startButton.textContent = (opening ? opener.dataset.hideLabel : opener.dataset.startLabel)!;
     if (opening) form.querySelector('fieldset')!.focus();
   });
 

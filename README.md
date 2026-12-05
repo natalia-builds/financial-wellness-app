@@ -39,7 +39,7 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 
 ## What it does today
 
-- **A quick money check-up on the home page:** seven optional questions, opened with a button, that suggest a tool to try first, without showing a score or level. An urgent need with housing, food, or utilities puts 2-1-1 at the top. The answers never leave the page and nothing is saved.
+- **A short quiz on the home page, under "Not sure where to start?":** seven optional questions, opened with a button, that suggest a tool to try first, without showing a score or level. An urgent need with housing, food, or utilities puts 2-1-1 at the top. The answers never leave the page and nothing is saved.
 - **Help without answering anything:** a line at the top of the home page points to 2-1-1 for help with rent, food, or bills.
 - **How a credit score affects what you pay:** see what the same car loan costs at different credit scores, using published average rates.
 - **Where your money goes each month:** a budget that shows what comes in, what goes out, and what's left, using your own numbers. When costs are higher than income, it says so plainly and points to 2-1-1 for local help.
@@ -94,7 +94,7 @@ Open the [live site](https://financial-wellness-app.pages.dev). There is nothing
 
 ### First steps
 
-1. **Pick a tool** from the home page, or open the tools page for the full list. Not sure which? On the home page, press "Start the questions" for the quick money check-up.
+1. **Pick a tool** from the home page, or open the tools page for the full list. Not sure which? On the home page, under "Not sure where to start?", press "Start the questions".
 2. **Read the short lesson** above the tool. It explains the idea before you try it with your own numbers.
 3. **Enter your own numbers.** Nothing you type is sent anywhere.
 4. **Optional, in the budget tool:** tick **Remember my numbers on this device** to keep them for next time. Untick the box to erase them.

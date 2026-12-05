@@ -32,8 +32,10 @@ export const text = {
   quiz: {
     heading: 'Not sure where to start?',
     // Counts the urgent needs question and the six scored ones.
-    intro: 'Answer seven short questions for a rough guide to where you might start, not a measurement. Skip any you like. Your answers never leave this page.',
+    intro: 'Answer seven short questions for a rough idea of where you might start. It\'s a guide, not a measurement. Skip any you like. Your answers never leave this page.',
     startButton: 'Start the questions',
+    // The same button's label while the quiz is open, because pressing it then closes the quiz.
+    hideButton: 'Hide the questions',
     needsJavaScript: 'This quiz needs JavaScript. Please turn it on in your browser, or pick a tool below.',
     preferNot: 'Prefer not to say',
     urgent: {
