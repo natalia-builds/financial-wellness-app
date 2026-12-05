@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AREA_SECOND_TOOL, AREA_TOOL, CUTOFFS, GROUP_TOOLS, QUESTIONS, quizResult, quizView, URGENT_NEEDS } from './quiz';
+import { AREA_SECOND_TOOL, AREA_TOOL, BASICS_TOOL, CUTOFFS, GROUP_TOOLS, QUESTIONS, quizResult, quizView, URGENT_NEEDS } from './quiz';
 import type { QuizAnswers, UrgentAnswer } from './quiz';
 import { text } from '../text/en';
 import { TOOLS } from './tools';
@@ -49,7 +49,7 @@ describe('the points table', () => {
 
   it('only sends people to tools that exist', () => {
     const keys = TOOLS.map((tool) => tool.key);
-    const used = [...Object.values(AREA_TOOL), ...Object.values(AREA_SECOND_TOOL), ...Object.values(GROUP_TOOLS).flat()];
+    const used = [BASICS_TOOL, ...Object.values(AREA_TOOL), ...Object.values(AREA_SECOND_TOOL), ...Object.values(GROUP_TOOLS).flat()];
     for (const key of used) expect(keys).toContain(key);
   });
 });
@@ -67,7 +67,7 @@ describe('score and starting group', () => {
   });
 
   it('scores all bottom answers 0, the basics, with 2-1-1 beside', () => {
-    // 0 of 24. Every area is at 0%, so Spend (budget) wins the tie.
+    // 0 of 24, so the basics, which lead with the budget.
     expect(quizResult({ scored: BOTTOM })).toEqual({
       score: 0,
       startingGroup: 'basics',
@@ -307,7 +307,7 @@ describe('what the page shows', () => {
   });
 
   it('shows the budget, then debt, for all bottom answers, with 2-1-1 beside', () => {
-    // Spend wins the tie and has no second tool. The basics are budget and debt.
+    // The basics are the budget, then debt.
     expect(quizView({ scored: BOTTOM })).toEqual({ help: 'beside', first: 'budget', others: ['debt'] });
   });
 
@@ -358,6 +358,78 @@ describe('what the page shows', () => {
     for (const scored of [TOP, BOTTOM, SKIPPED]) {
       expect(Object.keys(quizView({ scored })).sort()).toEqual(['first', 'help', 'others']);
     }
+  });
+});
+
+// Below 40 the weakest area doesn't decide (Issue #96).
+describe('the basics group', () => {
+  // The three worked examples in the Consequences of docs/decisions/home-page-quiz.md.
+  // The record gives the second and third as a description and a score, so the answers
+  // here are one set that matches both.
+  const examples: { name: string; answers: QuizAnswers; score: number; help: 'first' | 'beside' }[] = [
+    {
+      name: "every answer at its lowest except bills \"some\", with an urgent food need",
+      answers: { urgent: ['food'], scored: { ...BOTTOM, 'bills-on-time': 'some' } },
+      score: 4, // 1 of 24.
+      help: 'first',
+    },
+    {
+      name: 'no debt, no savings, short each month',
+      answers: {
+        scored: { ...BOTTOM, 'bills-on-time': 'most', debt: 'no-debt' },
+      },
+      score: 29, // 3 + 4 = 7 of 24.
+      help: 'beside',
+    },
+    {
+      name: 'debt as the main problem',
+      answers: {
+        scored: {
+          'in-and-out': 'about-the-same',
+          'bills-on-time': 'some',
+          'surprise-expense': 'borrow-or-card-balance',
+          'savings-cover': 'under-1-month',
+          debt: 'more-than-can-handle',
+          'long-term-goal': 'not-now',
+        },
+      },
+      score: 21, // 2 + 1 + 1 + 1 + 0 + 0 = 5 of 24.
+      help: 'beside',
+    },
+  ];
+
+  it.each(examples)('shows the budget, then debt or savings: $name', ({ answers, score, help }) => {
+    expect(Math.round(quizResult(answers).score!)).toBe(score);
+    expect(quizView(answers)).toEqual({ help, first: 'budget', others: ['debt'] });
+  });
+
+  it('shows exactly the budget, then debt or savings, for every set of answers below 40', () => {
+    // Every way to answer the six questions, including "Prefer not to say".
+    let sets: Record<string, string>[] = [{}];
+    for (const [id, { points }] of Object.entries(QUESTIONS)) {
+      sets = sets.flatMap((set) => [...Object.keys(points), 'prefer-not'].map((answer) => ({ ...set, [id]: answer })));
+    }
+    expect(sets).toHaveLength(4 * 5 * 5 * 6 * 5 * 4);
+
+    let below = 0;
+    const wrong: string[] = [];
+    for (const set of sets) {
+      // The score is worked out here separately, to choose which sets to check.
+      const given = Object.entries(QUESTIONS).flatMap(([id, { points }]) =>
+        set[id] === 'prefer-not' ? [] : [(points as Record<string, number>)[set[id]]],
+      );
+      if (given.length < 4 || given.reduce((sum, n) => sum + n, 0) / (given.length * 4) >= 0.4) continue;
+      below++;
+      for (const urgent of [['none'], ['food']] as UrgentAnswer[][]) {
+        const view = quizView({ urgent, scored: set as Scored });
+        const help = urgent[0] === 'food' ? 'first' : 'beside';
+        if (view.help !== help || view.first !== 'budget' || view.others.join() !== 'debt') {
+          wrong.push(`${JSON.stringify(set)} gave ${JSON.stringify(view)}`);
+        }
+      }
+    }
+    expect(below).toBeGreaterThan(0);
+    expect(wrong.slice(0, 3)).toEqual([]);
   });
 });
 
