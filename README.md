@@ -108,7 +108,7 @@ Nothing you type is stored on a server, and there are no accounts. A saved budge
 
 ## For developers
 
-Built with [Astro](https://astro.build) and hosted on Cloudflare Pages, which publishes `main` automatically. Interactive components come from [Accessible Astro Components](https://github.com/incluud/accessible-astro-components). Tests use [Vitest](https://vitest.dev).
+Built with [Astro](https://astro.build) and hosted on Cloudflare Pages, which publishes `main` automatically. Interactive components come from [Accessible Astro Components](https://github.com/incluud/accessible-astro-components). Tests use [Vitest](https://vitest.dev). Every pull request runs the tests and the build on GitHub.
 
 ### Run it for development
 
