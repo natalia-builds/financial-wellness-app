@@ -29,7 +29,7 @@ Everything we build must meet **WCAG 2.2 Level AA**. This applies to every page,
 
 - `src/data/`: rates, each with its source, date and period
 - `src/text/en.ts`: all user-facing wording
-- `src/lib/`: the money math and other logic, with tests beside each file (`*.test.ts`)
+- `src/lib/`: the money math and other logic, with tests beside the files they cover (`*.test.ts`)
 - `docs/decisions/`: one record per decision; `docs/accessibility-checks.md`: the checks before every pull request
 - Everything else, including outside accounts and private links: [Operations](docs/operations.md#where-things-live)
 
