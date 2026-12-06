@@ -47,7 +47,7 @@ Nothing is locked behind another stage. As people stabilize, the site invites th
 - **How long a savings goal could take:** enter a goal, what is already saved, and what could go in each month. The tool shows how many months it could take and about when the goal would be reached, next to the same goal at half, one and a half times, and double the monthly amount. Months are always rounded up, and the tool says plainly when a goal can't be reached.
 - **A short lesson above each tool** that explains the idea before people try it with their own numbers.
 - **A tools page** that lists the tools from the basics to planning ahead.
-- **Anonymous feedback:** a "Was this helpful?" question after the quiz results and after each tool's results, plus an optional goal question after each tool's results.
+- **Anonymous feedback:** a "Was this helpful?" question after the quiz results and after each tool's results, plus an optional goal question after each tool's results. Page visits and calculator use are also counted as anonymous totals, and the quiz counts only that it was finished.
 
 <img src="docs/images/debt-or-savings-tool.png" width="600" alt="The 'Paying down debt or building savings' tool. Its seven fields sit in three tinted panels headed 'Your debt', 'Your savings', and 'Extra money and surprises'. Example numbers ($5,000 owed at 22.36% interest, $100 extra each month, a $500 surprise expense) produce a table comparing three choices: all extra to debt pays the debt off in 29 months, half and half in 37 months, and all to savings in 53 months, with the interest paid and savings for each. A note above says there is no single right answer and the choice is yours.">
 
@@ -123,7 +123,7 @@ npm run build    # build the finished website
 
 ### Where things live
 
-- [Concept brief](docs/concept-brief.md): vision, principles, a one-line summary of each decision, and current status (the source of truth)
+- [Concept brief](docs/concept-brief.md): vision, principles, a one-line summary of each decision, open questions, and the order of the roadmap (the source of truth)
 - [Decision records](docs/decisions/README.md): one file for each decision, with the options compared and the consequences
 - [Operations](docs/operations.md): publishing, the monthly rate check, counting visits, and the Design System
 - [Accessibility checks](docs/accessibility-checks.md): what to run before every pull request

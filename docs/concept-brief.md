@@ -10,6 +10,12 @@ A free, open-source tool that meets people wherever they are financially. It con
 
 People facing financial insecurity often don't know which public resources they qualify for, and the information is scattered across agencies with different rules and applications. People who are more stable still lack simple, trustworthy, non-commercial tools to learn planning basics. Most existing financial apps are built to sell products, not to serve people with the least.
 
+## Who it's for
+
+- **Tier 1:** Multnomah County residents experiencing financial insecurity, such as housing instability, food insecurity, job loss, or utility shutoff risk.
+- **Tier 2:** People who are meeting basic needs but want to build skills in budgeting, debt, saving, and credit.
+- **Tier 3:** People ready to plan ahead, with goals like emergency funds, retirement, homeownership, and building wealth.
+
 ## Principles
 
 - **Free and open source.** No revenue model, ads, or data monetization.
@@ -19,45 +25,41 @@ People facing financial insecurity often don't know which public resources they 
 - **Privacy by default.** Collect only what's needed, and let users stay anonymous wherever possible.
 - **Accessible to everyone.** Everything we build meets WCAG 2.2 Level AA.
 
-## Target Users
+## Scope
 
-- **Tier 1:** Multnomah County residents experiencing financial insecurity, such as housing instability, food insecurity, job loss, or utility shutoff risk.
-- **Tier 2:** People who are meeting basic needs but want to build skills in budgeting, debt, saving, and credit.
-- **Tier 3:** People ready to plan ahead, with goals like emergency funds, retirement, homeownership, and building wealth.
+- **In scope:** Phase 1 builds Tier 2 and Tier 3 (education, calculators, and goal tools), which are not location-specific. Phase 2 adds Tier 1 resource matching for Multnomah County.
+- **Not in scope:** Tier 1 resource matching in Phase 1, because it depends on agency partnerships. Tier 1 outside Multnomah County.
+- **Geography:** Multnomah County, Oregon, for Tier 1 in Phase 2; Phase 1 tools are not location-specific
+- **Potential partners:** 211info, Multnomah County Department of County Human Services, local nonprofits and credit unions
+- **Why these first:** conversations with many people about finance basics pointed to the first two topics, credit scores and debt or savings, so building started without a separate round of validation interviews.
 
-## The Three Tiers
+### The Three Tiers
 
-### Tier 1: Connect to Resources
+#### Tier 1: Connect to Resources
 
 A guided intake that matches users to the government, county, and nonprofit programs they're likely eligible for (food, housing, utilities, healthcare, cash assistance), with clear next steps and application links.
 
-### Tier 2: Financial Basics
+#### Tier 2: Financial Basics
 
 Short, plain-language lessons paired with simple calculators for budgeting, debt payoff, savings goals, and understanding credit. See the Lessons decision for what a lesson is.
 
-### Tier 3: Build Your Future
+#### Tier 3: Build Your Future
 
 Tools for setting and tracking long-term goals: emergency fund, retirement basics, homebuying readiness, and investing fundamentals. This tier is educational: it defines investment types, explains concepts, and shares general best practices for planning ahead. It never tells someone what to invest in, and never recommends specific investments, products, or companies.
 
-## Progression and Motivation
+### Progression and Motivation
 
 Progress is framed as personal milestones rather than points or streaks, for example "rent covered this month" or "first $100 saved." A visual progress path shows where the user is and what the next step could be. Invitations to the next tier appear when they make sense for the user, and nothing is ever gated.
 
-## Pilot Scope
+### Success Measures (Draft)
 
-- **Geography:** Multnomah County, Oregon, for Tier 1 in Phase 2; Phase 1 tools are not location-specific
-- **Focus:** Phase 1 builds Tier 2 and Tier 3 (education, calculators, and goal tools), which don't depend on agency partnerships and can serve anyone. Phase 2 adds Tier 1 resource matching for Multnomah County.
-- **Potential partners:** 211info, Multnomah County Department of County Human Services, local nonprofits and credit unions
-
-## Success Measures (Draft)
-
-### Phase 1
+#### Phase 1
 
 - Share of people who answer yes to "Was this helpful?" after a lesson or calculator
 - Anonymous usage counts (totals only, with nothing tied to a person). Page visits and calculator use are counted. Lessons finished aren't counted yet
 - Share of people who say, in an optional anonymous question, that they've moved on to a new goal
 
-### Phase 2
+#### Phase 2
 
 - Number of users matched to at least one resource
 - Share of users who report applying for or receiving a resource
@@ -85,14 +87,16 @@ Each decision has its own record in [docs/decisions](decisions/README.md), with 
 - **Rate upkeep:** A monthly routine checks published rates against their sources and proposes changes in a pull request, and a person reviews and merges every update. ([record](decisions/rate-upkeep.md))
 - **Roadmap tracking:** Each roadmap stage is a GitHub milestone, and every piece of work is an Issue assigned to one. ([record](decisions/roadmap-tracking.md))
 
-## Open Questions
+## Open questions
 
 - How will resource and eligibility data be sourced and kept current (partnership vs. self-maintained)? ([Issue #3](https://github.com/natalia-builds/financial-wellness-app/issues/3))
 - Who maintains the project long term (volunteers, a fiscal sponsor, a nonprofit)? ([Issue #4](https://github.com/natalia-builds/financial-wellness-app/issues/4))
 - Does the app need accounts, stored user IDs, or social login, and what would that cost people in privacy? Not decided. Review the Phase 1 user data decision first. ([Issue #61](https://github.com/natalia-builds/financial-wellness-app/issues/61))
 - Do public APIs or open data exist that can supply community resources? ([Issue #59](https://github.com/natalia-builds/financial-wellness-app/issues/59))
+- Validate the concept with potential partners and users
+- Begin early Tier 1 partner conversations in parallel with Phase 1
 
-## Tier 1 Data Notes (Planning, Not Decided)
+### Tier 1 Data Notes (Planning, Not Decided)
 
 The monthly rate check could grow into Tier 1, but the stakes are much higher. A slightly old interest rate is a small error, while wrongly telling someone in crisis that they qualify for help, or sending them to a closed office, can really hurt them. These notes feed into [Issue #3](https://github.com/natalia-builds/financial-wellness-app/issues/3):
 
@@ -100,18 +104,6 @@ The monthly rate check could grow into Tier 1, but the stakes are much higher. A
 - Let automation flag that a source changed, and leave the rule change to a person, because eligibility rules need human judgment.
 - Show or hide information based on how recently it was verified, so stale details can't pass as current.
 - Look at partners first. 211info and county agencies may already maintain this data, and reusing it would likely be more accurate than monitoring many web pages.
-
-## Current Status
-
-As of December 2026, Phase 1 has started and the [site is live](https://financial-wellness-app.pages.dev).
-
-- **Built:** four tools, each with a short lesson, [how a credit score affects what you pay](https://financial-wellness-app.pages.dev/credit-score-and-interest/), [where your money goes each month](https://financial-wellness-app.pages.dev/budget/) (a budget), [paying down debt or building savings](https://financial-wellness-app.pages.dev/debt-or-emergency-fund/), and [how long a savings goal could take](https://financial-wellness-app.pages.dev/savings-goal/).
-- **Why these first:** conversations with many people about finance basics pointed to the first two topics, credit scores and debt or savings, so building started without a separate round of validation interviews.
-- **Also built:** a [tools page](https://financial-wellness-app.pages.dev/tools/) that groups the tools from simplest to most advanced.
-- **Also built:** a short [quiz on the home page](https://financial-wellness-app.pages.dev) that suggests where to start without showing a score or level ([Issue #90](https://github.com/natalia-builds/financial-wellness-app/issues/90)). The home page shows a 2-1-1 line, then the quiz behind a button, then the tools ([Issue #92](https://github.com/natalia-builds/financial-wellness-app/issues/92)).
-- **Also built:** the Phase 1 success measures ([Issue #23](https://github.com/natalia-builds/financial-wellness-app/issues/23)): anonymous page visit and calculator use totals, with "Was this helpful?" and an optional goal question under each tool's results. The quiz counts only that it was finished, and its own "Was this helpful?" answer.
-- **Not built yet:** the Tier 3 planning tools such as retirement, and Tier 1.
-- **Before sharing widely:** the launch checks in [Issue #16](https://github.com/natalia-builds/financial-wellness-app/issues/16), including a qualified review of the wording.
 
 ## Roadmap
 
@@ -139,10 +131,3 @@ Work moves through these milestones in order, except where a milestone waits on 
 10. **Sign-in:** social login, or the lighter option chosen in milestone 8, with a security review and a screen reader check of the sign-in flow.
 
 Accounts come last on purpose. Resource matching works without them, and each step in Phase 3 adds risk to the people the project serves. Milestones 6 and 8 are research and decisions, so the work is learned before it is committed to. None of Phase 2 or 3 is decided until its Issue records the decision and this brief says so. [Issue #4](https://github.com/natalia-builds/financial-wellness-app/issues/4) (long-term maintenance) bears on both phases.
-
-## Next Steps
-
-- The next pieces of work are the open Issues in the earliest open [milestone](https://github.com/natalia-builds/financial-wellness-app/milestones), starting with the launch checks that need outside people
-- Validate the concept with potential partners and users
-- Map the Tier 1 resource landscape in Multnomah County for Phase 2
-- Begin early Tier 1 partner conversations in parallel with Phase 1
