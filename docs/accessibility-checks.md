@@ -2,16 +2,22 @@
 
 Run these on every page a change touches, before opening a pull request. They check the change against WCAG 2.2 Level AA. They don't replace the full review and the screen reader testing in [Issue #16](https://github.com/natalia-builds/financial-wellness-app/issues/16).
 
-Use the production build or the Cloudflare preview, not only the dev server. Check light and dark modes.
+Check light and dark modes.
 
 ## 1. Automated scan
 
-Run [axe-core](https://github.com/dequelabs/axe-core) on each changed page, in light and dark mode. Paste this into the browser console, or run it with the browser's JavaScript tool:
+Start the local preview with axe included:
+
+```bash
+npm run preview:a11y   # builds the site and serves it, with axe at /axe.min.js
+```
+
+Open each changed page at <http://localhost:4321> and run this in the browser console, or with the browser's JavaScript tool, in light and then dark mode:
 
 ```js
 await new Promise((resolve, reject) => {
   const script = document.createElement('script');
-  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js';
+  script.src = '/axe.min.js';
   script.onload = resolve;
   script.onerror = reject;
   document.head.appendChild(script);
@@ -22,7 +28,11 @@ const result = await axe.run(document, {
 ({ violations: result.violations.map((v) => `${v.id}: ${v.help}`), needsReview: result.incomplete.map((v) => v.id) });
 ```
 
-Fix every violation. Look at each "needs review" item by hand. Automated tools catch only some problems, so continue with the checks below.
+Only the local preview has axe; published previews and the live site don't. Fix every violation. Look at each "needs review" item by hand. Automated tools catch only some problems, so continue with the checks below.
+
+### Known "needs review" items
+
+- Budget page (12 items) and credit score page (1 item), `select` menus: always flagged as `color-contrast` needs review, because the menu's arrow is drawn with a `linear-gradient` background image and axe can't read the colors behind the text. Checked on 2026-12-06 ([Issue #118](https://github.com/natalia-builds/financial-wellness-app/issues/118)): text at least 13.05:1 in light mode and 13.85:1 in dark mode, borders above 6:1 in both. Check again if the menu colors or the page background change.
 
 ## 2. Checks by hand
 
