@@ -2,7 +2,7 @@
 
 Run these on every page a change touches, before opening a pull request. They check the change against WCAG 2.2 Level AA. They don't replace the full review and the screen reader testing in [Issue #16](https://github.com/natalia-builds/financial-wellness-app/issues/16).
 
-Check light and dark modes.
+Use the production build (`npm run preview:a11y` serves one) or the Cloudflare preview, not only the dev server, which shows Astro's toolbar over the page. Check light and dark modes.
 
 ## 1. Automated scan
 
