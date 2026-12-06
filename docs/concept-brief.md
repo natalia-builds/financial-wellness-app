@@ -27,8 +27,8 @@ People facing financial insecurity often don't know which public resources they 
 
 ## Scope
 
-- **In scope:** Phase 1 builds Tier 2 and Tier 3 (education, calculators, and goal tools), which are not location-specific. Phase 2 adds Tier 1 resource matching for Multnomah County.
-- **Not in scope:** Tier 1 resource matching in Phase 1, because it depends on agency partnerships. Tier 1 outside Multnomah County.
+- **In scope:** Phase 1 builds Tier 2 and Tier 3 (education, calculators, and goal tools), which don't depend on agency partnerships and can serve anyone. Phase 2 adds Tier 1 resource matching for Multnomah County.
+- **Not in scope:** Tier 1 resource matching in Phase 1, because it depends on agency partnerships.
 - **Geography:** Multnomah County, Oregon, for Tier 1 in Phase 2; Phase 1 tools are not location-specific
 - **Potential partners:** 211info, Multnomah County Department of County Human Services, local nonprofits and credit unions
 - **Why these first:** conversations with many people about finance basics pointed to the first two topics, credit scores and debt or savings, so building started without a separate round of validation interviews.
