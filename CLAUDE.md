@@ -25,6 +25,18 @@ Everything we build must meet **WCAG 2.2 Level AA**. This applies to every page,
 - **Components:** use `accessible-astro-components` for interactive components. Use plain HTML for simple elements such as tables and links. Before writing a custom component, check the library and say why it doesn't fit. Add the package when something first uses it, and test each component against the accessibility rules above.
 - **Library quirks:** `Input` has no number type, so use its text type with `inputmode="decimal"` and read values with `parseUserNumber`. `Input` also ignores a passed `aria-describedby`, so add hints from the page script and keep its `-validation` id in the list. There is no Select, so use a plain `select`. `Fieldset` is a grid, which stops a legend floating in Safari, so set `display: block` on one used as a tinted panel. Library variables need bridging in `src/styles/theme.css`, or components use the library's purple. `Card` loads a placeholder from an outside site unless `img` is set, so always set it, and keep cards inside `.tool-list` so they get the overrides in `src/styles/cards.css`.
 
+## Where things live
+
+- `src/data/`: rates, each with its source, date and period
+- `src/text/en.ts`: all user-facing wording
+- `src/lib/`: the money math and other logic, with tests beside the files they cover (`*.test.ts`)
+- `docs/decisions/`: one record per decision; `docs/accessibility-checks.md`: the checks before every pull request
+- Everything else, including outside accounts and private links: [Operations](docs/operations.md#where-things-live)
+
+## Running it
+
+`npm install`, then `npm run dev` for a local preview, `npm test` for the tests and `npm run build` for the site. Details are in [Operations](docs/operations.md#running-it-locally).
+
 ## Workflow
 
 - Never commit directly to `main`. Use a short-lived branch and a pull request, and keep each pull request to one purpose.
