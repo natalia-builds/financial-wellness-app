@@ -24,31 +24,33 @@ How the project runs day to day. For what it is and why, see the [concept brief]
 | Tool card styles | `src/styles/cards.css` |
 | The list of tools and their groups | `src/lib/tools.ts`, used by the home page and the tools page. Add a new tool here, with its wording in `src/text/en.ts` |
 
+## Running it locally
+
+```bash
+npm install      # download the packages the project needs
+npm run dev      # start a private preview at http://localhost:4321
+npm test         # run the automated tests
+npm run build    # build the finished website
+```
+
+Node.js and the GitHub CLI are installed in `~/.local`, and `~/.local/bin` is on the terminal's path.
+
 ## Publishing
 
 Cloudflare Pages publishes `main` automatically, usually within a minute of a merge. Anything merged goes public, so review before merging.
 
 - Every pull request gets its own test address from Cloudflare. Find it in the pull request's checks, or use `https://<branch-name>.financial-wellness-app.pages.dev`, with any `/` in the branch name written as `-`. Anyone with the link can open it.
 - `main` is protected: changes must go through a pull request, for everyone, and force pushes and deletion are blocked. Zero approvals are required, because GitHub doesn't let people approve their own pull requests. Raise this when there are collaborators.
+- When a pull request merges, GitHub deletes its branch automatically (repository Settings, General, "Automatically delete head branches").
 
-## Keeping the README current
+## Scheduled jobs
 
-The README is written for people who don't code, such as recruiters and hiring managers, so it describes what the project does today. When a pull request changes what the README says (a tool ships, a launch check finishes, a limitation goes away), update the README's Status, What it does today, and Limitations in the same pull request. The roadmap stages there change rarely, and live progress stays in the milestones.
+### Monthly rate check
 
-The screenshot in the README is `docs/images/debt-or-savings-tool.png`. If that tool's page changes, retake it so it matches:
-
-- Run `npm run build`, then `npm run preview`, and open the debt or savings tool. Use the production preview, because the dev server shows Astro's toolbar over the page.
-- Use light mode, collapse the lesson, and keep the tool's own example numbers, so the screenshot shows real results without anyone's data.
-- Capture from the top of the page through the results table, at about 880px wide and double resolution.
-- Update the image's alt text in the README if the numbers or results change.
-
-## Monthly rate check
-
-A Claude Code routine runs in the cloud on the 1st of each month at 16:00 UTC, which is 8am Pacific in standard time and 9am in daylight time.
-
-It reads the Experian, Federal Reserve, and FDIC sources, compares them with `src/data/`, and opens a pull request with any changes and new "Last checked" dates. It never merges. If it can't read any source, it comments on Issue #16 instead.
-
-**Your part each month:** open the pull request, look at the old and new values, spot-check the source links when a rate changed, and merge it. A pull request with no rate changes is normal, because it keeps "Last checked" true.
+- **When:** on the 1st of each month at 16:00 UTC, which is 8am Pacific in standard time and 9am in daylight time.
+- **What it does:** a Claude Code routine runs in the cloud. It reads the Experian, Federal Reserve, and FDIC sources, compares them with `src/data/`, and opens a pull request with any changes and new "Last checked" dates. It never merges.
+- **If it fails:** if it can't read any source, it comments on Issue #16 instead.
+- **Your part:** open the pull request, look at the old and new values, spot-check the source links when a rate changed, and merge it. A pull request with no rate changes is normal, because it keeps "Last checked" true.
 
 **If a source is added or changed:**
 
@@ -57,7 +59,15 @@ It reads the Experian, Federal Reserve, and FDIC sources, compares them with `sr
 
 **Keep the routine's access small.** It reads public web pages, so it should reach only this repository and its listed sources. Creating a routine attached the account's connected services automatically, including Google Drive and Granola. They were removed on purpose. Check that `mcp_connections` stays empty after any change to the routine.
 
-## Counting visits
+## Outside accounts and secrets
+
+| Service | Used for | Where the key lives |
+| --- | --- | --- |
+| Cloudflare Pages | Publishing `main` and pull request previews | No key in the repository |
+| GoatCounter | Anonymous visit and answer counts | A read-only API key in `.env` as `GOATCOUNTER_API_TOKEN` |
+| Claude Code routine | The monthly rate check | No key |
+
+### Counting visits
 
 The site counts anonymous totals with [GoatCounter](https://www.goatcounter.com/) ([Issue #23](https://github.com/natalia-builds/financial-wellness-app/issues/23)). It sets no cookies, and nothing a person types is ever sent.
 
@@ -76,11 +86,24 @@ A friendlier view of the same totals, as a private Claude artifact (linked above
 - **Refreshing:** ask Claude to update the visits dashboard. It runs `node scripts/goatcounter-snapshot.mjs`, which reads the key from `.env`, asks GoatCounter for the totals since counting started, and prints them as one file of anonymous totals. Claude then uploads that file to the dashboard. The script reads the GoatCounter address from `src/lib/analytics.ts` and the tools from `src/lib/tools.ts`, so a new tool needs no change to it. The quiz isn't a tool, so its totals are listed under `otherEvents`.
 - **Reading the numbers:** GoatCounter counts visitors, not clicks or visits. Someone who answers "Yes" and then "No" counts once for each. With only a few answers, percentages can look better than they are, so the dashboard shows counts beside them.
 
-## Design System
+## Recurring chores
+
+### Keeping the README current
+
+The README is written for people who don't code, such as recruiters and hiring managers, so it describes what the project does today. When a pull request changes what the README says (a tool ships, a launch check finishes, a limitation goes away), update the README's Status, What it does today, and Limitations in the same pull request. The roadmap stages there change rarely, and live progress stays in the milestones.
+
+The screenshot in the README is `docs/images/debt-or-savings-tool.png`. If that tool's page changes, retake it so it matches:
+
+- Run `npm run build`, then `npm run preview`, and open the debt or savings tool. Use the production preview, because the dev server shows Astro's toolbar over the page.
+- Use light mode, collapse the lesson, and keep the tool's own example numbers, so the screenshot shows real results without anyone's data.
+- Capture from the top of the page through the results table, at about 880px wide and double resolution.
+- Update the image's alt text in the README if the numbers or results change.
+
+### Design System
 
 The Design System describes the site and doesn't control it. Changing it doesn't change the site. When the site's look changes, change the code through a pull request, then update the Design System to match. Mockups built from it still have to pass the accessibility rules before they're merged.
 
-## Switching to the fallback color scheme
+### Switching to the fallback color scheme
 
 The site uses Option A, fresher teal. Option B, calm blue, is the approved fallback ([Issue #19](https://github.com/natalia-builds/financial-wellness-app/issues/19)). All the options are compared on the [color scheme canvas](https://claude.ai/artifact/N1N4Tg3J1A4fmDh6jcyZ36) (private).
 
@@ -108,32 +131,16 @@ To switch:
 3. Check all three pages in a browser at a 375px phone width and in dark mode. Include keyboard focus in the header, an error in a field, and the "Your rate" row.
 4. Merge through a pull request, then update the Design System and the [color scheme decision](decisions/color-scheme.md), along with its one line in the [concept brief](concept-brief.md).
 
-## Running it locally
+## Planning, building and reviewing
 
-```bash
-npm install      # download the packages the project needs
-npm run dev      # start a private preview at http://localhost:4321
-npm test         # run the automated tests
-npm run build    # build the finished website
-```
+Work is split between two Claude models: a more capable one (Opus) plans and reviews, and a faster one (Sonnet, at medium effort) builds. The plan lives in the GitHub Issue, so a build chat needs nothing else to start.
 
-Node.js and the GitHub CLI are installed in `~/.local`, and `~/.local/bin` is on the terminal's path.
+Every chat opens in the project folder (`financial-wellness-app`), so `CLAUDE.md` loads automatically, and handles one task. Before a chat ends, everything important is written down in the repository or on GitHub.
 
-## Starting a Claude Code session
-
-- Open the session in the `financial-wellness-app` folder, so `CLAUDE.md` loads automatically.
-- Keep one conversation to one task.
-- Type `/next` to start. It reads the brief and this doc, checks the milestones, open pull requests, and Issue #16, then recommends what to work on and waits for a go-ahead. The steps are in `.claude/skills/next/SKILL.md`. For a specific task, point at what's relevant instead, such as the brief and an Issue.
-- Before ending, ask whether everything important is written down.
-
-## Planning, building, and reviewing
-
-Work is split between models to save cost: a more capable model (Opus) plans and reviews, and a faster one (Sonnet) builds.
-
-1. **Plan (Opus):** talk the idea through, settle the decisions, and write each piece as a GitHub Issue with the "ready to build" label, its goal, the files to change, "Done when," and "Out of scope." Assign it to the milestone for its roadmap stage. Record the decisions and why in a comment on the Issue. Work that isn't settled yet gets the "needs a detailed plan" label instead. When planning finishes, swap the label.
-2. **Build (Sonnet):** open a new chat in the `financial-wellness-app` folder, choose Sonnet and medium effort in the model picker, and type `/build NN` with the Issue's number. One Issue per chat. `/build` is the maintainer's own Claude Code command, not part of this repository. It reads the Issue and its comments, `CLAUDE.md`, the brief, this doc and any decision record the Issue names, works on a new branch, runs `npm test` and `npm run build`, checks the change in the browser at 375px and in dark mode, and opens a pull request that lists what was and wasn't tested. In this project a build also:
+1. **Plan (Opus):** open a chat, choose Opus, and type `/next`. It reads `CLAUDE.md`, the README Roadmap, open pull requests and the earliest open milestone, then recommends what comes next. Once told to start, it settles the open decisions, then rewrites the Issue so it can be built without further choices: numbered steps naming the files and commands, Done-when checkboxes, and what is out of scope. Work too big for one short session is split into several Issues. A planned Issue gets the `ready to build` label; one still waiting on a decision gets `needs a detailed plan`. The project's own steps for `/next` are in `.claude/skills/next/SKILL.md`.
+2. **Build (Sonnet):** open a new chat, choose Sonnet and medium effort in the model picker, and type `/build NN`, with the Issue's number. `/build` is the maintainer's own Claude Code command, not part of this repository. It reads the Issue and the project's docs, works on a new branch, runs the tests (`npm test`) and the build (`npm run build`), checks the change in a browser, and opens a pull request that says what was and wasn't tested. It stops and asks if the Issue is unclear. One Issue per chat. In this project a build also:
    - runs the [accessibility checks](accessibility-checks.md) on each page the change touches, and lists the results by WCAG criterion in the pull request;
    - changes a decision record only where the Issue says to.
-3. **Review (Opus):** bring the pull request back to a planning session. The review checks the code against the Issue, runs the tests and build, tries the change in a browser (awkward inputs, 375px, dark mode, the keyboard), and runs the [accessibility checks](accessibility-checks.md). Small fixes are made on the pull request's branch. Check whether the README still describes the project accurately (see "Keeping the README current"). Then merge, and confirm on the live site.
+3. **Review (Opus):** bring the pull request back to a `/next` chat. The review checks the change against the Issue, runs the tests and the build, tries it in a browser (awkward inputs, a 375px width, dark mode, the keyboard), and runs the [accessibility checks](accessibility-checks.md). Small fixes go on the pull request's branch. It also checks that the README and docs are still accurate (see "Keeping the README current" under Recurring chores). Only verified Done-when boxes are ticked, and merging stays with the maintainer, who then confirms the change on the live site.
 
-Build Issues that change the same files one at a time, merging each before starting the next, so they don't conflict.
+Issues that change the same files are built one at a time, each merged before the next starts, so they don't conflict.
