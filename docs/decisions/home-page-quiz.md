@@ -35,7 +35,7 @@ What the home page quiz is for, what it asks, how answers are scored, and where 
 4. **Keep the current rule:** every tool stays one click away, but the first suggestion can feel out of touch.
 5. **The basics shows only its own tools, budget first (chosen):** the simplest rule to explain and review, and no savings goal tool for someone who can't cover this month.
 
-**How the home page is laid out** (added 2026-12-05, [Issue #92](https://github.com/natalia-builds/financial-wellness-app/issues/92)). With the quiz fully open above the tool cards, the page is very long on a phone and the tools sit far down. Four layouts were compared in mockups, at phone width in light and dark mode:
+**How the home page is laid out** (added 2026-12-05, [Issue #92](https://github.com/natalia-builds/financial-wellness-app/issues/92)). With the quiz fully open above the tool cards, the page is very long on a phone and the tools sit far down. Four layouts were compared in mockups, at phone width in light and dark mode (a private canvas, linked in [Operations](../operations.md)):
 
 1. **The quiz fully open on top:** the quiz is hard to miss, but the page is too long.
 2. **Two doors:** a closed "Not sure where to start?" panel, then the tools. Short, but with no standing 2-1-1 line.

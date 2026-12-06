@@ -11,6 +11,7 @@ How the project runs day to day. For what it is and why, see the [concept brief]
 | Open work and checks | [GitHub Issues](https://github.com/natalia-builds/financial-wellness-app/issues), with launch checks in [Issue #16](https://github.com/natalia-builds/financial-wellness-app/issues/16) |
 | Roadmap progress | [GitHub milestones](https://github.com/natalia-builds/financial-wellness-app/milestones), one per roadmap stage. The order and reasons are in the [brief](concept-brief.md#roadmap) |
 | Design System (private) | <https://claude.ai/artifact/1ptfPFQa6QSyvikzTUZLBe> |
+| Home page layout mockups (private) | <https://claude.ai/artifact/AY1J3fUoH7hjMcP5VLiGYv>, the four layouts compared for the quiz ([Issue #92](https://github.com/natalia-builds/financial-wellness-app/issues/92)). Option D was built |
 | Monthly rate check routine (private) | <https://claude.ai/code/routines/trig_01N3Z9JKpjoyj4QHCZ9MXGJn> |
 | Visit and answer counts (private login) | GoatCounter dashboard: <https://fin-wellness.goatcounter.com>. How counting works is under "Counting visits" below |
 | Visits dashboard (private) | <https://claude.ai/artifact/GqEUQG8VuTJEmasNdgaFop>, a snapshot refreshed on request. See "The visits dashboard" below |
@@ -138,5 +139,5 @@ Build Issues that change the same files one at a time, merging each before start
 The prompt for a build chat:
 
 ```
-Implement Issue #NN in natalia-builds/financial-wellness-app. Read the Issue and its comments, `CLAUDE.md`, and `docs/concept-brief.md` first. Work on a new branch, follow the Workflow section, run `npm test` and `npm run build`, check the change in the browser at 375px and in dark mode, and open a pull request that lists what was and wasn't tested. Explain each step in plain language as you go. If anything in the Issue is unclear or conflicts with the brief, stop and ask instead of guessing.
+Implement Issue #NN in natalia-builds/financial-wellness-app. Read the Issue and its comments, `CLAUDE.md`, `docs/concept-brief.md`, and any decision record in `docs/decisions/` that the Issue names first. Work on a new branch, follow the Workflow section, run `npm test` and `npm run build`, check the change in the browser at 375px and in dark mode, and open a pull request that lists what was and wasn't tested. If the change touches a page, run the accessibility checks in `docs/accessibility-checks.md` on each page it touches and list the results by WCAG criterion in the pull request. Change a decision record only where the Issue says to. Explain each step in plain language as you go. If anything in the Issue is unclear or conflicts with the brief or a decision record, stop and ask instead of guessing.
 ```
