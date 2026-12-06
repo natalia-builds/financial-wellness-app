@@ -40,7 +40,7 @@ Node.js and the GitHub CLI are installed in `~/.local`, and `~/.local/bin` is on
 Cloudflare Pages publishes `main` automatically, usually within a minute of a merge. Anything merged goes public, so review before merging.
 
 - Every pull request gets its own test address from Cloudflare. Find it in the pull request's checks, or use `https://<branch-name>.financial-wellness-app.pages.dev`, with any `/` in the branch name written as `-`. Anyone with the link can open it.
-- `main` is protected: changes must go through a pull request, for everyone, and force pushes and deletion are blocked. Zero approvals are required, because GitHub doesn't let people approve their own pull requests. Raise this when there are collaborators.
+- `main` is protected: changes must go through a pull request, for everyone, and force pushes and deletion are blocked. Zero approvals are required, because GitHub doesn't let people approve their own pull requests. Raise this when there are collaborators. A pull request also can't merge until its `Test` check (the tests and the build, defined in [`.github/workflows/test.yml`](../.github/workflows/test.yml)) passes.
 - When a pull request merges, GitHub deletes its branch automatically (repository Settings, General, "Automatically delete head branches").
 
 ## Scheduled jobs
