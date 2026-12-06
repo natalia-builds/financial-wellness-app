@@ -131,13 +131,9 @@ Node.js and the GitHub CLI are installed in `~/.local`, and `~/.local/bin` is on
 Work is split between models to save cost: a more capable model (Opus) plans and reviews, and a faster one (Sonnet) builds.
 
 1. **Plan (Opus):** talk the idea through, settle the decisions, and write each piece as a GitHub Issue with the "ready to build" label, its goal, the files to change, "Done when," and "Out of scope." Assign it to the milestone for its roadmap stage. Record the decisions and why in a comment on the Issue. Work that isn't settled yet gets the "needs a detailed plan" label instead. When planning finishes, swap the label.
-2. **Build (Sonnet):** open a new chat, choose Sonnet in the model picker, and paste the prompt below with the Issue's number. One Issue per chat.
+2. **Build (Sonnet):** open a new chat in the `financial-wellness-app` folder, choose Sonnet and medium effort in the model picker, and type `/build NN` with the Issue's number. One Issue per chat. `/build` is the maintainer's own Claude Code command, not part of this repository. It reads the Issue and its comments, `CLAUDE.md`, the brief, this doc and any decision record the Issue names, works on a new branch, runs `npm test` and `npm run build`, checks the change in the browser at 375px and in dark mode, and opens a pull request that lists what was and wasn't tested. In this project a build also:
+   - runs the [accessibility checks](accessibility-checks.md) on each page the change touches, and lists the results by WCAG criterion in the pull request;
+   - changes a decision record only where the Issue says to.
 3. **Review (Opus):** bring the pull request back to a planning session. The review checks the code against the Issue, runs the tests and build, tries the change in a browser (awkward inputs, 375px, dark mode, the keyboard), and runs the [accessibility checks](accessibility-checks.md). Small fixes are made on the pull request's branch. Check whether the README still describes the project accurately (see "Keeping the README current"). Then merge, and confirm on the live site.
 
 Build Issues that change the same files one at a time, merging each before starting the next, so they don't conflict.
-
-The prompt for a build chat:
-
-```
-Implement Issue #NN in natalia-builds/financial-wellness-app. Read the Issue and its comments, `CLAUDE.md`, `docs/concept-brief.md`, and any decision record in `docs/decisions/` that the Issue names first. Work on a new branch, follow the Workflow section, run `npm test` and `npm run build`, check the change in the browser at 375px and in dark mode, and open a pull request that lists what was and wasn't tested. If the change touches a page, run the accessibility checks in `docs/accessibility-checks.md` on each page it touches and list the results by WCAG criterion in the pull request. Change a decision record only where the Issue says to. Explain each step in plain language as you go. If anything in the Issue is unclear or conflicts with the brief or a decision record, stop and ask instead of guessing.
-```
