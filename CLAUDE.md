@@ -41,15 +41,15 @@ Everything we build must meet **WCAG 2.2 Level AA**. This applies to every page,
 ## Workflow
 
 - Never commit directly to `main`. Use a short-lived branch and a pull request, and keep each pull request to one purpose.
-- GitHub enforces that: a ruleset named "Protect main" (repository Settings, Rules) requires a pull request and blocks force pushes and deletion of `main`, and it applies to the maintainer too. It requires no approving reviews, because the maintainer is the only reviewer. It also requires the `Test` check (the tests and the build, from [`.github/workflows/test.yml`](.github/workflows/test.yml)) to pass before a pull request can merge. The Cloudflare Pages preview check stays optional. Still run `npm test` and `npm run build` before every commit, because that catches problems before a push. Renaming the `Test` job blocks every merge until the ruleset is updated with `~/Projects/protect-main.sh`, giving the new check name exactly.
-- Run `npm test` and `npm run build` before every commit. Money math needs automated tests.
+- GitHub enforces that with the "Protect main" ruleset, which also requires the `Test` check by its exact name. Renaming the `Test` job blocks every merge until the ruleset is edited to match: see [Publishing](docs/operations.md#publishing).
+- Run `npm test` and `npm run build` before every commit, even though CI runs them too: it catches problems before a push. Money math needs automated tests.
 - Check changes in a browser, not only with tests. Test the awkward inputs, a 375px phone width, and dark mode.
 - Before opening a pull request that changes anything on a page, run the [accessibility checks](docs/accessibility-checks.md) on every page it touches, and list the results by WCAG criterion in the pull request.
 - Before a change that could affect existing pages, measure them first, then compare afterward.
 - Check money results against a separate calculation. Make sure a result can't look better than it is, such as savings shown without the debt still owed.
 - Never commit secrets. Keep them in `.env`, which Git ignores. This repository is public.
 - After merging, confirm the change on the live site.
-- Start every issue from a template in `.github/ISSUE_TEMPLATE/`, the two GitHub offers on "New issue": `task.md` (Why, What to do, Out of scope, Done when as real checkboxes, Before you start) and `decision.md` (a "decide X" issue that ends in a record under `docs/decisions/`). When an issue closes, tick the Done-when boxes that were actually verified, and leave the others unticked with a comment saying why. The templates assign new issues to the maintainer. Issues made with `gh issue create` need `--assignee @me`, because the command doesn't apply a template's assignee line. When a second person starts contributing, remove the assignee line from both templates so whoever takes an issue assigns themselves.
+- Start every issue from a template in `.github/ISSUE_TEMPLATE/`, and follow the rules for issues and pull requests (Done-when boxes, "Closes" or "Part of") in [Planning, building and reviewing](docs/operations.md#planning-building-and-reviewing).
 
 ## Keeping knowledge
 
@@ -59,7 +59,3 @@ Anything that matters must end up in the repository or on GitHub, because new se
 - Update the decision's record in `docs/decisions/` and its one line in the brief in the same pull request as a change that alters a decision. Record why in the Issue or pull request.
 - Keep open work in GitHub Issues, assigned to a milestone for its roadmap stage and labeled "ready to build" or "needs a detailed plan" when it is build work. What comes next is the earliest open milestone. See [Operations](docs/operations.md).
 - Give each fact one home, and mark replaced decisions as replaced.
-
-## Explaining the work
-
-The maintainer studied computer science and is getting back into hands-on coding through this project. Explain each step and command in plain language before running it, including why teams work this way.
