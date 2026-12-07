@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { text } from '../text/en';
+
+const t = text.notFound;
+---
+
+<Base title={t.title} description={t.description}>
+  <h1>{t.heading}</h1>
+  <p>{t.body}</p>
+  <ul>
+    <li><a href="/">{t.homeLink}</a></li>
+    <li><a href="/tools/">{t.toolsLink}</a></li>
+  </ul>
+</Base>

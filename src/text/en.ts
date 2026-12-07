@@ -164,6 +164,15 @@ export const text = {
       },
     },
   },
+  // The page shown for an address that doesn't exist (src/pages/404.astro).
+  notFound: {
+    title: 'Page not found',
+    description: 'This page doesn\'t exist on the site.',
+    heading: 'This page doesn\'t exist',
+    body: 'The address may have a typo, or the link you followed may be out of date.',
+    homeLink: 'Go to the home page',
+    toolsLink: 'See all tools',
+  },
   debtTool: {
     title: 'Paying down debt or building savings',
     description: 'See what happens when extra money goes toward debt, savings, or both.',
