@@ -31,6 +31,7 @@ Everything we build must meet **WCAG 2.2 Level AA**. This applies to every page,
 - `src/text/en.ts`: all user-facing wording
 - `src/lib/`: the money math and other logic, with tests beside the files they cover (`*.test.ts`)
 - `docs/decisions/`: one record per decision; `docs/accessibility-checks.md`: the checks before every pull request
+- `scripts/preview-a11y.mjs` (`npm run preview:a11y`): serves the built site with axe for those checks. It copies axe into `dist/` only while it runs; never add that copy to `npm run build`, so axe is never published.
 - Everything else, including outside accounts and private links: [Operations](docs/operations.md#where-things-live)
 
 ## Running it
