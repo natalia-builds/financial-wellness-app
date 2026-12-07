@@ -67,6 +67,8 @@ Cloudflare Pages publishes `main` automatically, usually within a minute of a me
 | GoatCounter | Anonymous visit and answer counts | A read-only API key in `.env` as `GOATCOUNTER_API_TOKEN` |
 | Claude Code routine | The monthly rate check | No key |
 
+GitHub's Dependabot alerts are turned on for the repository (repository Settings). They compare `package-lock.json` with GitHub's list of known security problems, show matches on the repository's Security tab, and notify the maintainer as their GitHub notification settings say. Dependabot's automatic fix pull requests ("security updates") are off. They were turned on on 2026-12-06, when `npm audit` reported no findings.
+
 ### Counting visits
 
 The site counts anonymous totals with [GoatCounter](https://www.goatcounter.com/) ([Issue #23](https://github.com/natalia-builds/financial-wellness-app/issues/23)). It sets no cookies, and nothing a person types is ever sent.
@@ -130,6 +132,15 @@ To switch:
 2. Change the favicon's `#00695a` to `#1d5a99` in `public/favicon.svg`. Remake `favicon-32.png` at 32px and `apple-touch-icon.png` at 180px with square corners and no transparency, because iOS rounds the corners itself. Change the same color in each file in `public/icons/`.
 3. Check all three pages in a browser at a 375px phone width and in dark mode. Include keyboard focus in the header, an error in a field, and the "Your rate" row.
 4. Merge through a pull request, then update the Design System and the [color scheme decision](decisions/color-scheme.md), along with its one line in the [concept brief](concept-brief.md).
+
+### Answering a Dependabot alert
+
+When GitHub reports a Dependabot alert, or once a month:
+
+1. Run `npm audit`, then `npm audit --omit=dev`, which leaves out tools used only to build and test. Dependabot lists each advisory separately, so its count can be higher than npm's, which counts each package once.
+2. If the second command reports a finding, the live site may be affected: open an Issue labeled `bug` straight away.
+3. Otherwise, if `npm audit fix` (without `--force`) would fix something, open an Issue for it. Check its result on the pull request's Cloudflare Pages preview before merging.
+4. If the only fix is `npm audit fix --force` or a move back to an older major version, don't apply it. Write down which release would fix it and check again next month.
 
 ## Planning, building and reviewing
 
