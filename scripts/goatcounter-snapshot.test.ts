@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { COUNT_ENDPOINT } from '../src/lib/analytics';
 import { TOOLS } from '../src/lib/tools';
-import { apiBaseFrom, hourRange, summarize, tokenFrom, toolsFrom } from './goatcounter-snapshot.mjs';
+import { apiBaseFrom, fetchRetryingOn404, hourRange, summarize, tokenFrom, toolsFrom } from './goatcounter-snapshot.mjs';
 
 const source = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const tools = [
@@ -89,5 +89,31 @@ describe('summarize', () => {
 
   it('keeps events it does not recognize, so nothing goes missing quietly', () => {
     expect(result.otherEvents).toEqual([{ event: 'something-else', visitors: 1 }]);
+  });
+});
+
+describe('fetchRetryingOn404', () => {
+  const answer = (status: number) => ({ status }) as Response;
+
+  it('asks again once after a 404 and returns the second answer', async () => {
+    const fetchFn = vi.fn().mockResolvedValueOnce(answer(404)).mockResolvedValueOnce(answer(200));
+    const response = await fetchRetryingOn404('https://example.test', {}, { fetchFn, waitMs: 0 });
+    expect(response.status).toBe(200);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+
+  it('gives up after one retry, so a real 404 still shows', async () => {
+    const fetchFn = vi.fn().mockResolvedValue(answer(404));
+    const response = await fetchRetryingOn404('https://example.test', {}, { fetchFn, waitMs: 0 });
+    expect(response.status).toBe(404);
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not retry other answers', async () => {
+    for (const status of [200, 401, 403, 500]) {
+      const fetchFn = vi.fn().mockResolvedValue(answer(status));
+      await fetchRetryingOn404('https://example.test', {}, { fetchFn, waitMs: 0 });
+      expect(fetchFn).toHaveBeenCalledTimes(1);
+    }
   });
 });

@@ -92,13 +92,22 @@ export function summarize(hits, tools) {
   return { pages, answers, usage, daily, otherEvents };
 }
 
+// GoatCounter has once answered 404 for an address that worked moments later, so
+// a 404 is asked again one time. Other answers are returned as they are.
+export async function fetchRetryingOn404(url, options, { fetchFn = fetch, waitMs = 2000 } = {}) {
+  const response = await fetchFn(url, options);
+  if (response.status !== 404) return response;
+  await new Promise((resolve) => setTimeout(resolve, waitMs));
+  return fetchFn(url, options);
+}
+
 async function fetchAllHits(base, token, range) {
   const hits = [];
   for (let page = 0; page < 20; page++) {
     const params = new URLSearchParams({ start: range.start, end: range.end, limit: '100', group: 'day' });
     if (hits.length) params.set('exclude_paths', hits.map((h) => h.path_id).join(','));
     const url = `${base}/stats/hits?${params}`;
-    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const response = await fetchRetryingOn404(url, { headers: { Authorization: `Bearer ${token}` } });
     if (response.status === 401) throw new Error('GoatCounter refused the API key. Check GOATCOUNTER_API_TOKEN in .env.');
     if (response.status === 403) throw new Error('The API key needs the "Read statistics" permission.');
     // The address holds no key, so it's safe to show.
