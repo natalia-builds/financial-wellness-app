@@ -491,10 +491,14 @@ const hintFor = (id: string) => (t.lines as Record<string, { hint?: string }>)[i
 
 <style>
   /* Section headings ("Money coming in") sit above the line panels, whose headings are
-     1.15rem (.field-panel in src/styles/tools.css), so these stay a step larger. */
+     1.15rem (.field-panel in src/styles/tools.css), so these stay a step larger.
+     The size gap is small, so a line and extra space above each one mark where a new group
+     starts. The line is decoration: the heading's words name the group. */
   h3 {
+    border-top: 1px solid var(--border);
     font-size: 1.25rem;
-    margin: 1.5rem 0 0.5rem;
+    margin: 2rem 0 0.5rem;
+    padding-top: 1.25rem;
   }
 
   .save-choice {
@@ -524,8 +528,11 @@ const hintFor = (id: string) => (t.lines as Record<string, { hint?: string }>)[i
     inline-size: 1.5rem;
   }
 
+  /* The first group sits right under the form's heading, so it needs no line. */
   form > h3:first-child {
+    border-top: 0;
     margin-top: 0;
+    padding-top: 0;
   }
 
   .visually-hidden {

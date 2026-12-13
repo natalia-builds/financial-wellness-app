@@ -380,13 +380,15 @@ export const text = {
     // Amounts and times in the sentences below are filled in by the page.
     summary: (monthly: string, goal: string, time: string, when: string) =>
       `At ${monthly} a month, you'd reach ${goal} in ${time}, around ${when}.`,
+    // Shown under the large number of months. `years` is added from 24 months up.
+    answerWhen: (when: string, years: string | null) => (years === null ? `around ${when}` : `${years}, around ${when}`),
     summaryReached: (saved: string, goal: string) =>
       `You've already reached this goal: you have ${saved} saved, and the goal is ${goal}.`,
     summaryNoDeposit: (goal: string) =>
-      `Without putting money in each month, the goal of ${goal} can't be reached. Enter an amount above to see how long it could take.`,
+      `Without putting money in each month, the goal of ${goal} can't be reached. Enter a monthly amount to see how long it could take.`,
     summaryTooLong: (monthly: string, goal: string) =>
       `At ${monthly} a month, it would take more than 50 years to reach ${goal}. The table shows how the time changes with other amounts.`,
-    fixFields: 'Please check the fields marked above.',
+    fixFields: 'Please check the marked fields.',
     invalidGoal: 'Please enter a goal greater than zero, using numbers only.',
     invalidSaved: 'Please enter an amount of zero or more, using numbers only, or leave it blank.',
     invalidMonthly: 'Please enter an amount of zero or more, using numbers only.',

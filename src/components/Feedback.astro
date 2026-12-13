@@ -136,6 +136,16 @@ const questions = helpfulOnly ? allQuestions.filter((question) => question.id ==
     margin-top: 0.5rem;
   }
 
+  /* Quieter than the tool's own controls. 2.75rem (44px) keeps them easy to tap.
+     The library's button styles have no specificity, so these rules win. */
+  .answers :global(.button) {
+    border-width: 1px;
+    font-weight: 500;
+    min-block-size: 2.75rem;
+    min-inline-size: 4rem;
+    padding: 0.5rem 1rem;
+  }
+
   .thanks {
     margin: 0.5rem 0 0;
   }
