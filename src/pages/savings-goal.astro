@@ -17,24 +17,30 @@ const t = text.savingsGoalTool;
   <p class="note">{t.privacy}</p>
   <p class="note">{t.startsEmpty}</p>
 
-  <form id="goal-form" novalidate>
-    <div class="field">
-      <Input id="goal" name="goal" label={t.goalLabel} inputmode="decimal" autocomplete="off" />
-    </div>
-    <div class="field">
-      <Input id="saved" name="saved" label={t.savedLabel} inputmode="decimal" autocomplete="off" />
-      <p id="saved-hint" class="note" data-hint-for="saved">{t.savedHint}</p>
-    </div>
-    <div class="field">
-      <Input id="monthly" name="monthly" label={t.monthlyLabel} inputmode="decimal" autocomplete="off" />
-    </div>
-  </form>
+  {/* Side by side on wide screens, so the answer shows next to the numbers. Stacked on narrow ones. */}
+  <div class="goal-layout">
+    <form id="goal-form" novalidate>
+      <div class="field">
+        <Input id="goal" name="goal" label={t.goalLabel} inputmode="decimal" autocomplete="off" />
+      </div>
+      <div class="field">
+        <Input id="saved" name="saved" label={t.savedLabel} inputmode="decimal" autocomplete="off" />
+        <p id="saved-hint" class="note" data-hint-for="saved">{t.savedHint}</p>
+      </div>
+      <div class="field">
+        <Input id="monthly" name="monthly" label={t.monthlyLabel} inputmode="decimal" autocomplete="off" />
+      </div>
+    </form>
 
-  <h2>{t.resultsHeading}</h2>
-  <noscript><p>{t.needsJavaScript}</p></noscript>
-  {/* Visible at once. The live region below repeats it, but only after typing pauses. */}
-  <p id="summary">{t.emptyResults}</p>
-  <div id="announcer" class="visually-hidden" role="status"></div>
+    <div class="answer">
+      <h2>{t.resultsHeading}</h2>
+      <noscript><p>{t.needsJavaScript}</p></noscript>
+      {/* Visible at once. The live region below says the full sentence, but only after typing pauses. */}
+      <p id="answer-figure" class="answer-figure" hidden></p>
+      <p id="summary">{t.emptyResults}</p>
+      <div id="announcer" class="visually-hidden" role="status"></div>
+    </div>
+  </div>
 
   <div id="results-table" class="table-wrapper" tabindex="0" role="region" aria-labelledby="results-caption" hidden>
     <table>
@@ -77,6 +83,7 @@ const t = text.savingsGoalTool;
 
   const form = document.querySelector<HTMLFormElement>('#goal-form')!;
   const summary = document.querySelector<HTMLElement>('#summary')!;
+  const figure = document.querySelector<HTMLElement>('#answer-figure')!;
   const announcer = document.querySelector<HTMLElement>('#announcer')!;
   const tableWrapper = document.querySelector<HTMLElement>('#results-table')!;
   const tableBody = tableWrapper.querySelector('tbody')!;
@@ -123,7 +130,7 @@ const t = text.savingsGoalTool;
     }, 1000);
   }
 
-  // Returns the sentence shown, so it can be announced too.
+  // Returns the full sentence, so it can be announced too.
   function update(): string {
     const goal = readAmount(field('goal').value);
     const saved = readAmount(field('saved').value);
@@ -137,6 +144,8 @@ const t = text.savingsGoalTool;
 
     let message: string;
     let rows: ComparisonRow[] = [];
+    // Set only when there is a number of months to show large.
+    let answer: { figure: string; when: string } | null = null;
 
     if (goalIsBad || saved.status === 'invalid' || monthly.status === 'invalid') {
       message = t.fixFields;
@@ -164,17 +173,20 @@ const t = text.savingsGoalTool;
         default: {
           rows = compareAmounts(goal.value, saved.value, monthly.value, start);
           const yours = rows.find((row) => row.isYours)!;
-          message = t.summary(
-            money(monthly.value),
-            money(goal.value),
-            timeText(result.months),
-            monthAndYear.format(yours.reachedIn!),
-          );
+          const when = monthAndYear.format(yours.reachedIn!);
+          const years = approxYears(result.months);
+          message = t.summary(money(monthly.value), money(goal.value), timeText(result.months), when);
+          answer = {
+            figure: t.monthCount(result.months),
+            when: t.answerWhen(when, years === null ? null : t.yearsApprox(years)),
+          };
         }
       }
     }
 
-    summary.textContent = message;
+    figure.hidden = answer === null;
+    figure.textContent = answer?.figure ?? '';
+    summary.textContent = answer?.when ?? message;
     fillTable(rows);
     return message;
   }
@@ -207,7 +219,41 @@ const t = text.savingsGoalTool;
     width: 1px;
   }
 
+  .goal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 44rem is the page's full width, so the answer column is never squeezed.
+     22rem holds the form's widest field (20rem) and its padding. */
+  @media (min-width: 44rem) {
+    .goal-layout {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      column-gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+
+    .answer h2 {
+      margin-top: 0;
+      padding-top: 1rem;
+    }
+  }
+
+  .answer-figure {
+    font-size: 2.5rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .answer-figure + #summary {
+    margin-top: 0.25rem;
+  }
+
   /* Very large amounts have no spaces to break at, so they wrap instead of widening the page. */
+  #answer-figure,
   #summary {
     overflow-wrap: anywhere;
   }

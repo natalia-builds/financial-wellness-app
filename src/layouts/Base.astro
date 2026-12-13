@@ -120,6 +120,12 @@ const { title, description, crumbs } = Astro.props;
     padding: 1rem;
   }
 
+  /* 1rem, not the browser's 1em, so paragraphs of every text size are spaced alike.
+     :where() keeps this weaker than any class rule. */
+  :where(p, ul) {
+    margin-block: 1rem;
+  }
+
   a {
     color: var(--accent);
   }
@@ -128,6 +134,12 @@ const { title, description, crumbs } = Astro.props;
     color: var(--band-link);
     font-weight: 700;
     text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
   }
 
   h1 {
