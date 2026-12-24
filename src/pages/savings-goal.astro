@@ -221,9 +221,11 @@ const t = text.savingsGoalTool;
     width: 1px;
   }
 
+  /* The bottom margin keeps the results table clear of the answer box at every width. */
   .goal-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 1.5rem;
   }
 
   .answer {
@@ -260,7 +262,6 @@ const t = text.savingsGoalTool;
       grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
       column-gap: 1.5rem;
       align-items: start;
-      margin-bottom: 1.5rem;
     }
 
     .answer {
