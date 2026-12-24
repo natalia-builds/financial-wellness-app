@@ -17,7 +17,7 @@ const t = text.savingsGoalTool;
   <p class="note">{t.privacy}</p>
   <p class="note">{t.startsEmpty}</p>
 
-  {/* Side by side on wide screens, so the answer shows next to the numbers. Stacked on narrow ones. */}
+  {/* On wide screens the answer box sits beside the form, under the section's one heading. Stacked on narrow ones. */}
   <div class="goal-layout">
     <form id="goal-form" novalidate>
       <div class="field">
@@ -33,7 +33,7 @@ const t = text.savingsGoalTool;
     </form>
 
     <div class="answer">
-      <h2>{t.resultsHeading}</h2>
+      <h3>{t.resultsHeading}</h3>
       <noscript><p>{t.needsJavaScript}</p></noscript>
       {/* Visible at once. The live region below says the full sentence, but only after typing pauses. */}
       <p id="answer-figure" class="answer-figure" hidden></p>
@@ -84,6 +84,7 @@ const t = text.savingsGoalTool;
   const form = document.querySelector<HTMLFormElement>('#goal-form')!;
   const summary = document.querySelector<HTMLElement>('#summary')!;
   const figure = document.querySelector<HTMLElement>('#answer-figure')!;
+  const answerBox = document.querySelector<HTMLElement>('.answer')!;
   const announcer = document.querySelector<HTMLElement>('#announcer')!;
   const tableWrapper = document.querySelector<HTMLElement>('#results-table')!;
   const tableBody = tableWrapper.querySelector('tbody')!;
@@ -185,6 +186,7 @@ const t = text.savingsGoalTool;
     }
 
     figure.hidden = answer === null;
+    answerBox.classList.toggle('has-answer', answer !== null);
     figure.textContent = answer?.figure ?? '';
     summary.textContent = answer?.when ?? message;
     fillTable(rows);
@@ -219,9 +221,38 @@ const t = text.savingsGoalTool;
     width: 1px;
   }
 
+  /* The bottom margin keeps the results table clear of the answer box at every width. */
   .goal-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 1.5rem;
+  }
+
+  .answer {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    padding: 1rem;
+  }
+
+  .answer.has-answer {
+    background: var(--highlight);
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .answer h3 {
+    color: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    margin: 0 0 0.25rem;
+  }
+
+  /* The box's own padding ends it, so its last paragraph needs no margin of its own. */
+  .answer #summary {
+    margin-bottom: 0;
   }
 
   /* 44rem is the page's full width, so the answer column is never squeezed.
@@ -231,12 +262,10 @@ const t = text.savingsGoalTool;
       grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
       column-gap: 1.5rem;
       align-items: start;
-      margin-bottom: 1.5rem;
     }
 
-    .answer h2 {
+    .answer {
       margin-top: 0;
-      padding-top: 1rem;
     }
   }
 
