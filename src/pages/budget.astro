@@ -58,7 +58,7 @@ const hintFor = (id: string) => (t.lines as Record<string, { hint?: string }>)[i
       <h3>{t.ownCostsHeading}</h3>
       <p class="note">{t.ownCostsIntro}</p>
       {ownCosts.map((position) => <BudgetLine id={`own-${position}`} kind="out" legend={t.ownCostLegend(position)} own hidden />)}
-      <p>
+      <p class="add-cost">
         <Button id="add-cost" htmlType="button" variant="outlined">{t.addCost}</Button>
       </p>
       <p id="cost-limit" class="note" hidden>{t.limitReached}</p>
@@ -533,6 +533,13 @@ const hintFor = (id: string) => (t.lines as Record<string, { hint?: string }>)[i
     border-top: 0;
     margin-top: 0;
     padding-top: 0;
+  }
+
+  /* The form's own padding ends it, so whichever line comes last needs no margin of its own:
+     the button, or the message under it once every cost line is in use. */
+  .add-cost,
+  #cost-limit {
+    margin-bottom: 0;
   }
 
   .visually-hidden {
