@@ -108,6 +108,12 @@ html .lesson .wrapper.variant-chevron .content.content {
   transform: rotate(0deg);
 }
 
+/* The site uses no motion. The library lifts buttons 3px on hover and focus; this keeps them still.
+   Its rule carries Astro's scoping attribute, so "html" is added to outrank it. */
+html .button:where(:hover, :focus-visible) {
+  translate: none;
+}
+
 /* Same turning motion as the library's chevron, and none for people who ask for less motion. */
 @media (prefers-reduced-motion: no-preference) {
   .lesson .icon-chevron::before {
