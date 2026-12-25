@@ -16,6 +16,11 @@ form {
   margin: 0 0 1rem;
 }
 
+/* The form's own padding ends it, so its last field needs no margin of its own. */
+form > .field:last-child {
+  margin-bottom: 0;
+}
+
 .field > label,
 .field .input-group label,
 .field legend {
