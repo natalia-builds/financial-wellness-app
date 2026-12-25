@@ -38,7 +38,7 @@ Only the local preview has axe; published previews and the live site don't. `scr
 
 | What to check | How | WCAG |
 | --- | --- | --- |
-| Structure | One `h1`, headings in order with no skipped levels, lists and tables use real elements, landmarks are labeled | 1.3.1, 2.4.6 |
+| Structure | One `h1`, headings in order with no skipped levels, lists and tables use real elements, landmarks are labeled, each heading sits above the content it names and spans its width, never in a column beside content of its own section | 1.3.1, 2.4.6 |
 | Images | Decorative images have `alt=""`; meaningful ones describe what they show | 1.1.1 |
 | Page title | Says what the page is | 2.4.2 |
 | Contrast | Text 4.5:1 or higher (3:1 for large text), interface parts and focus outlines 3:1 or higher, in light and dark modes | 1.4.3, 1.4.11 |
