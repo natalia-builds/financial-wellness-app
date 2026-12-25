@@ -26,6 +26,12 @@ html:root .input-group:has([aria-invalid='true']) {
   --text-color: var(--error-text);
 }
 
+/* The site uses no motion. The library lifts buttons 3px on hover and focus; this keeps them still.
+   Its rule carries Astro's scoping attribute, so "html" is added to outrank it. */
+html .button:where(:hover, :focus-visible) {
+  translate: none;
+}
+
 /* The lesson panel (Accordion). The library hard-codes its own colors and spacing, so variables can't reach them.
    A soft tinted panel with no outline: the book icon sits in the left column and the lesson in the right.
    --highlight is used because lessons sit on the page background, where --background would be invisible. */
@@ -106,12 +112,6 @@ html .lesson .wrapper.variant-chevron .content.content {
 
 .lesson details[open] .icon-chevron::before {
   transform: rotate(0deg);
-}
-
-/* The site uses no motion. The library lifts buttons 3px on hover and focus; this keeps them still.
-   Its rule carries Astro's scoping attribute, so "html" is added to outrank it. */
-html .button:where(:hover, :focus-visible) {
-  translate: none;
 }
 
 /* Same turning motion as the library's chevron, and none for people who ask for less motion. */
