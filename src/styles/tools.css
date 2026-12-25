@@ -183,8 +183,10 @@ form > .field:last-child {
   background-color: var(--surface);
 }
 
+/* A container, so the caption can be measured against the visible width (see caption). */
 .table-wrapper {
   overflow-x: auto;
+  container-type: inline-size;
 }
 
 table {
@@ -198,6 +200,9 @@ caption {
   color: var(--muted);
   font-size: 0.95rem;
   padding-bottom: 0.5rem;
+  /* A caption is as wide as its table. When the numbers make the table wider than the
+     screen, this keeps the caption to the visible width, so it reads without scrolling. */
+  max-width: 100cqi;
 }
 
 th,
