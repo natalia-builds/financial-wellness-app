@@ -87,11 +87,11 @@ Each decision has its own record in [docs/decisions](decisions/README.md), with 
 - **Hosting:** The site is built with Astro and hosted on Cloudflare Pages, which publishes `main` automatically. ([record](decisions/hosting.md))
 - **Rate upkeep:** A monthly routine checks published rates against their sources and proposes changes in a pull request, and a person reviews and merges every update. ([record](decisions/rate-upkeep.md))
 - **Roadmap tracking:** Each roadmap stage is a GitHub milestone, and every piece of work is an Issue assigned to one. ([record](decisions/roadmap-tracking.md))
+- **Long-term maintenance:** The current maintainer continues to maintain the project for the foreseeable future, so new work has to be small enough for one person to keep accurate and safe. ([record](decisions/maintenance.md))
 
 ## Open questions
 
 - How will resource and eligibility data be sourced and kept current (partnership vs. self-maintained)? ([Issue #3](https://github.com/natalia-builds/financial-wellness-app/issues/3))
-- Who maintains the project long term (volunteers, a fiscal sponsor, a nonprofit)? ([Issue #4](https://github.com/natalia-builds/financial-wellness-app/issues/4))
 - Does the app need accounts, stored user IDs, or social login, and what would that cost people in privacy? Not decided. Review the Phase 1 user data decision first. ([Issue #61](https://github.com/natalia-builds/financial-wellness-app/issues/61))
 - Do public APIs or open data exist that can supply community resources? ([Issue #59](https://github.com/natalia-builds/financial-wellness-app/issues/59))
 - Validate the concept with potential partners and users
@@ -131,4 +131,4 @@ Work moves through these milestones in order, except where a milestone waits on 
 9. **Database foundation:** a database for saved progress, with secrets handling (the repository is public), backups, and a way to delete a person's data.
 10. **Sign-in:** social login, or the lighter option chosen in milestone 8, with a security review and a screen reader check of the sign-in flow.
 
-Accounts come last on purpose. Resource matching works without them, and each step in Phase 3 adds risk to the people the project serves. Milestones 6 and 8 are research and decisions, so the work is learned before it is committed to. None of Phase 2 or 3 is decided until its Issue records the decision and this brief says so. [Issue #4](https://github.com/natalia-builds/financial-wellness-app/issues/4) (long-term maintenance) bears on both phases.
+Accounts come last on purpose. Resource matching works without them, and each step in Phase 3 adds risk to the people the project serves. Milestones 6 and 8 are research and decisions, so the work is learned before it is committed to. None of Phase 2 or 3 is decided until its Issue records the decision and this brief says so. The [long-term maintenance decision](decisions/maintenance.md) bears on both phases: one person has to be able to keep whatever is built accurate and safe.

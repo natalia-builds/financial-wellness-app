@@ -71,7 +71,7 @@ Live progress for each stage is on the [milestones page](https://github.com/nata
 4. **Phase 2: connecting people in crisis to programs in Multnomah County.** It starts with research into whether public data sources exist and where program data would come from ([#59](https://github.com/natalia-builds/financial-wellness-app/issues/59), [#3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), then a guided resource finder. It needs no accounts.
 5. **Phase 3: accounts, only if they're needed.** First a decision on whether the project needs accounts at all, weighing the privacy cost ([#61](https://github.com/natalia-builds/financial-wellness-app/issues/61)). Only if the answer is yes would a database and sign-in follow. Nothing here is decided, and the no-accounts promise above holds today.
 
-Long-term maintenance is an open question across all phases ([#4](https://github.com/natalia-builds/financial-wellness-app/issues/4)).
+One person maintains the project and plans to for the foreseeable future, so each stage has to be small enough for one person to keep accurate and safe ([decision](docs/decisions/maintenance.md)).
 
 ## Limitations and known gaps
 
@@ -84,7 +84,7 @@ Long-term maintenance is an open question across all phases ([#4](https://github
 - **A saved budget lives in one browser.** Clearing the browser or switching devices loses it.
 - **The savings goal tool is a simple estimate.** It assumes the same amount every month with nothing taken out, leaves interest out, and doesn't remember a goal between visits. It has no mode for working out the monthly amount needed to reach a goal by a date.
 - **English only**, with no decision yet on other languages.
-- **Long-term maintenance is undecided** ([#4](https://github.com/natalia-builds/financial-wellness-app/issues/4)).
+- **The project depends on one maintainer**, with no backup ([decision](docs/decisions/maintenance.md)).
 
 ---
 
