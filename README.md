@@ -69,7 +69,8 @@ Live progress for each stage is on the [milestones page](https://github.com/nata
 2. **Done: a short financial health quiz and a two-part home page** (finished December 2026, [milestone 4](https://github.com/natalia-builds/financial-wellness-app/milestone/4?closed=1)). The quiz suggests where to start without showing a score or level, and points to 2-1-1 first when something is urgent. The home page shows a 2-1-1 line, then the quiz behind a button, then the tools.
 3. **First retirement tool** ([#20](https://github.com/natalia-builds/financial-wellness-app/issues/20) or [#21](https://github.com/natalia-builds/financial-wellness-app/issues/21)), after the wording review.
 4. **Phase 2: connecting people in crisis to programs in Multnomah County.** It starts with research into whether public data sources exist and where program data would come from ([#59](https://github.com/natalia-builds/financial-wellness-app/issues/59), [#3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), then a guided resource finder. It needs no accounts.
-5. **Phase 3: accounts, only if they're needed.** First a decision on whether the project needs accounts at all, weighing the privacy cost ([#61](https://github.com/natalia-builds/financial-wellness-app/issues/61)). Only if the answer is yes would a database and sign-in follow. Nothing here is decided, and the no-accounts promise above holds today.
+
+Accounts were considered as a third phase and decided against for now, because no clear need has been found and the privacy risk outweighs the benefit ([decision](docs/decisions/accounts.md)).
 
 One person maintains the project and plans to for the foreseeable future, so each stage has to be small enough for one person to keep accurate and safe ([decision](docs/decisions/maintenance.md)).
 
