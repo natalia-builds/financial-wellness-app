@@ -23,6 +23,6 @@ The current maintainer continues to maintain the project for the foreseeable fut
 
 ## Consequences
 
-- New work has to be small enough for one person to keep accurate and safe. This applies most to program data ([Issue #3](https://github.com/natalia-builds/financial-wellness-app/issues/3)) and accounts ([Issue #61](https://github.com/natalia-builds/financial-wellness-app/issues/61)), which are still separate, open decisions.
+- New work has to be small enough for one person to keep accurate and safe. This applies most to program data ([Issue #3](https://github.com/natalia-builds/financial-wellness-app/issues/3)), which is still open, and to accounts, which were [decided against for now](accounts.md).
 - The project depends on one person, and there is no backup maintainer.
 - Revisit this decision if a second person starts contributing regularly, if Phase 2 needs more upkeep than one person can give, or if the current maintainer can no longer continue.

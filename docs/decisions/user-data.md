@@ -24,7 +24,7 @@ Reasons recorded in the Issue:
 ## Consequences
 
 - The one thing counted is anonymous totals of visits, calculator use, and button answers, with no cookies and nothing a person types. See [Measuring progress](measuring-progress.md).
-- Review before Phase 2.
+- Review before Phase 2. The accounts part was reviewed on 2026-12-27 and stands: see [Accounts](accounts.md).
 - Saved progress is tied to one device and is lost if the browser data is cleared. (Recorded in the Issue.)
 - The decision covers Phase 1 only. It should be reviewed before Phase 2, when Tier 1 resource matching may have different needs. (Recorded in the Issue.)
 - The sentence about anonymous totals was added on 2026-11-08, when the counting was built ([#23](https://github.com/natalia-builds/financial-wellness-app/issues/23)). The rest was recorded on 2026-11-01.

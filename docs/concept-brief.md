@@ -88,11 +88,11 @@ Each decision has its own record in [docs/decisions](decisions/README.md), with 
 - **Rate upkeep:** A monthly routine checks published rates against their sources and proposes changes in a pull request, and a person reviews and merges every update. ([record](decisions/rate-upkeep.md))
 - **Roadmap tracking:** Each roadmap stage is a GitHub milestone, and every piece of work is an Issue assigned to one. ([record](decisions/roadmap-tracking.md))
 - **Long-term maintenance:** The current maintainer continues to maintain the project for the foreseeable future, so new work has to be small enough for one person to keep accurate and safe. ([record](decisions/maintenance.md))
+- **Accounts:** The app has no accounts, stored user IDs, or social login for now, because no specific need has been recorded and the privacy risk outweighs the benefit. ([record](decisions/accounts.md))
 
 ## Open questions
 
 - How will resource and eligibility data be sourced and kept current (partnership vs. self-maintained)? ([Issue #3](https://github.com/natalia-builds/financial-wellness-app/issues/3))
-- Does the app need accounts, stored user IDs, or social login, and what would that cost people in privacy? Not decided. Review the Phase 1 user data decision first. ([Issue #61](https://github.com/natalia-builds/financial-wellness-app/issues/61))
 - Do public APIs or open data exist that can supply community resources? ([Issue #59](https://github.com/natalia-builds/financial-wellness-app/issues/59))
 - Validate the concept with potential partners and users
 - Begin early Tier 1 partner conversations in parallel with Phase 1
@@ -125,10 +125,8 @@ Work moves through these milestones in order, except where a milestone waits on 
 6. **Resource data research:** find out whether public APIs or open data exist for community resources, and how program data would be sourced and kept current ([Issue #3](https://github.com/natalia-builds/financial-wellness-app/issues/3)). This comes first because everything after it depends on what data is available, and it costs no code.
 7. **Resource finder:** a guided intake that matches people to programs they're likely eligible for, starting in Multnomah County. It is built to whatever milestone 6 finds, and it needs no accounts, so the Phase 1 privacy promise holds.
 
-### Phase 3: accounts (planned, and only if needed)
+Milestone 6 is research, so the work is learned before it is committed to. None of Phase 2 is decided until its Issue records the decision and this brief says so. The [long-term maintenance decision](decisions/maintenance.md) bears on Phase 2: one person has to be able to keep whatever is built accurate and safe.
 
-8. **Decide on accounts:** a decision before any code. What need would accounts serve? Are lighter options enough, such as exporting and importing your numbers as a file, or passkeys? Social login tells the sign-in company that a person uses a financial help tool, which matters most for people in crisis. Storing user IDs also makes the project responsible for people's data, including deletion and breaches. This milestone may end with "no," and then milestones 9 and 10 are closed.
-9. **Database foundation:** a database for saved progress, with secrets handling (the repository is public), backups, and a way to delete a person's data.
-10. **Sign-in:** social login, or the lighter option chosen in milestone 8, with a security review and a screen reader check of the sign-in flow.
+### Phase 3: accounts (not going ahead)
 
-Accounts come last on purpose. Resource matching works without them, and each step in Phase 3 adds risk to the people the project serves. Milestones 6 and 8 are research and decisions, so the work is learned before it is committed to. None of Phase 2 or 3 is decided until its Issue records the decision and this brief says so. The [long-term maintenance decision](decisions/maintenance.md) bears on both phases: one person has to be able to keep whatever is built accurate and safe.
+Milestones 8 to 10 covered a decision on accounts, then a database and sign-in if the answer was yes. The answer is no for now, so there is no database or sign-in work. The reasons, and when to look again, are in the [accounts decision](decisions/accounts.md).
